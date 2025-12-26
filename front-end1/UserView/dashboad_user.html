@@ -1,910 +1,811 @@
 <!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard Utilisateur</title>
-    <link rel="stylesheet" href="./assets/css/header.css" />
-    <link rel="stylesheet" href="./assets/css/dashboad_user.css" />
-    <link rel="stylesheet" href="./assets/css/footer.css" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-  </head>
-  <body>
-    <!-- Navigation Radio Buttons -->
-    <input type="radio" name="page" id="nav-dashboard" checked />
-    <input type="radio" name="page" id="nav-orders" />
-    <input type="radio" name="page" id="nav-profile" />
-    <input type="radio" name="page" id="nav-addresses" />
-    <input type="radio" name="page" id="nav-wishlist" />
-    <input type="radio" name="page" id="nav-security" />
 
-    <header>
-      <div class="top-bar">
-        <p>Livraison Gratuite à partir de 50 000 CFA</p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Compte - JERMA SHOPPING</title>
+  <link rel="stylesheet" href="./assets/css/header.css" />
+  <link rel="stylesheet" href="./assets/css/dashboad_user.css" />
+  <link rel="stylesheet" href="./assets/css/footer.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
 
-        <div class="langue">
-          <i class="fa-solid fa-globe"></i>
-          <select id="lang-switch">
-            <option value="fr" selected>Français</option>
-            <option value="en">English</option>
-          </select>
-        </div>
-      </div>
+    .loading-spinner i {
+      font-size: 48px;
+      color: #2ECC71;
+      animation: spin 1s linear infinite;
+    }
 
-      <div class="main-header container">
-        <a href="./index.html"><div class="logo">JERMA SHOPPING</div></a>
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
 
-        <nav class="nav-menu">
-          <a href="./men_page.html">HOMMES</a>
-          <a href="./women_page.html">FEMMES</a>
-          <a href="./enfant.html">ENFANTS</a>
-          <a href="./solde.html">SOLDES</a>
-        </nav>
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
-        <div class="actions">
-          <a href="./recherche.html"
-            ><i class="fa-solid fa-magnifying-glass"></i
-          ></a>
-          <a href="./panier.html"><i class="fa-solid fa-cart-shopping"></i></a>
-          <div class="avatar">PP</div>
-          <a href="./index.html">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              enable-background="new 0 0 24 24"
-              height="24px"
-              viewBox="0 0 24 24"
-              width="24px"
-              fill="#000000"
-            >
-              <g><path d="M0,0h24v24H0V0z" fill="none" /></g>
-              <g>
-                <g>
-                  <polygon points="5,5 12,5 12,3 3,3 3,21 12,21 12,19 5,19" />
-                  <polygon points="21,12 17,8 17,11 9,11 9,13 17,13 17,16" />
-                </g>
-              </g>
-            </svg>
-          </a>
-        </div>
+    .welcome-message {
+      background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
 
-        <button class="burger"><i class="fa-solid fa-bars"></i></button>
-      </div>
-    </header>
+    .welcome-message h2 {
+      margin: 0;
+      font-size: 24px;
+    }
 
-    <div class="container-tout">
-      <div class="dashboard-layout">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-          <div class="sidebar-title">Navigation</div>
-          <ul class="menu">
-            <li>
-              <label class="menu-item" for="nav-dashboard">
-                <svg
-                  class="menu-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <rect x="3" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="3" width="7" height="7"></rect>
-                  <rect x="14" y="14" width="7" height="7"></rect>
-                  <rect x="3" y="14" width="7" height="7"></rect>
-                </svg>
-                Tableau de bord
-              </label>
-            </li>
-            <li>
-              <label class="menu-item" for="nav-orders">
-                <svg
-                  class="menu-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <circle cx="9" cy="21" r="1"></circle>
-                  <circle cx="20" cy="21" r="1"></circle>
-                  <path
-                    d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
-                  ></path>
-                </svg>
-                Mes commandes
-              </label>
-            </li>
-            <li>
-              <label class="menu-item" for="nav-profile">
-                <svg
-                  class="menu-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-                Informations personnelles
-              </label>
-            </li>
-            <li>
-              <label class="menu-item" for="nav-addresses">
-                <svg
-                  class="menu-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
-                  ></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                Adresses
-              </label>
-            </li>
-            <li>
-              <label class="menu-item" for="nav-wishlist">
-                <svg
-                  class="menu-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
-                  ></path>
-                </svg>
-                Liste de souhaits
-              </label>
-            </li>
-            <li>
-              <label class="menu-item" for="nav-security">
-                <svg
-                  class="menu-icon"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <rect
-                    x="3"
-                    y="11"
-                    width="18"
-                    height="11"
-                    rx="2"
-                    ry="2"
-                  ></rect>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-                Sécurité
-              </label>
-            </li>
-          </ul>
-        </aside>
+    .welcome-message p {
+      margin: 5px 0 0 0;
+      opacity: 0.9;
+    }
 
-        <!-- Main Content -->
-        <main class="main-content">
-          <!-- Dashboard Overview Page -->
-          <div id="dashboard-page" class="page-content">
-            <h2 class="page-title">Tableau de bord</h2>
-            <p class="page-subtitle">Bienvenue dans votre espace personnel</p>
+    .user-avatar-large {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #2ECC71;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      margin-right: 20px;
+    }
 
-            <div class="stats-grid">
-              <div class="stat-card">
-                <div class="stat-label">Commandes totales</div>
-                <div class="stat-value">24</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-label">En cours</div>
-                <div class="stat-value">3</div>
-              </div>
-              <div class="stat-card">
-                <div class="stat-label">Livrées</div>
-                <div class="stat-value">21</div>
-              </div>
-            </div>
+    .error-message {
+      background: #FEE2E2;
+      color: #DC2626;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
 
-            <div class="section">
-              <div class="section-header">
-                <h3 class="section-title">Commandes récentes</h3>
-                <label
-                  for="nav-orders"
-                  class="view-all-link"
-                  style="cursor: pointer"
-                  >Voir tout →</label
-                >
-              </div>
-              <div class="order-list">
-                <div class="order-item">
-                  <div>
-                    <div class="order-info-label">Numéro de commande</div>
-                    <div class="order-info-value">#CMD-2024-1023</div>
-                  </div>
-                  <div>
-                    <div class="order-info-label">Date</div>
-                    <div class="order-info-value">12 Oct 2025</div>
-                  </div>
-                  <div>
-                    <div class="order-info-label">Total</div>
-                    <div class="order-info-value">330 000 fcfa</div>
-                  </div>
-                  <div>
-                    <div class="order-info-label">Statut</div>
-                    <span class="status-badge status-shipped"
-                      >En livraison</span
-                    >
-                  </div>
-                  <a href="#" class="btn-view">Voir</a>
-                </div>
-                <div class="order-item">
-                  <div>
-                    <div class="order-info-label">Numéro de commande</div>
-                    <div class="order-info-value">#CMD-2024-0987</div>
-                  </div>
-                  <div>
-                    <div class="order-info-label">Date</div>
-                    <div class="order-info-value">28 Sep 2025</div>
-                  </div>
-                  <div>
-                    <div class="order-info-label">Total</div>
-                    <div class="order-info-value">25 000 000 fcfa</div>
-                  </div>
-                  <div>
-                    <div class="order-info-label">Statut</div>
-                    <span class="status-badge status-completed">Livrée</span>
-                  </div>
-                  <a href="#" class="btn-view">Voir</a>
-                </div>
-              </div>
-            </div>
+<body>
+  <!-- Navigation Radio Buttons -->
+  <input type="radio" name="page" id="nav-dashboard" checked />
+  <input type="radio" name="page" id="nav-orders" />
+  <input type="radio" name="page" id="nav-profile" />
+  <input type="radio" name="page" id="nav-addresses" />
+  <input type="radio" name="page" id="nav-wishlist" />
+  <input type="radio" name="page" id="nav-security" />
 
-            <div class="section">
-              <div class="section-header">
-                <h3 class="section-title">Adresse de livraison principale</h3>
-                <label
-                  for="nav-addresses"
-                  class="view-all-link"
-                  style="cursor: pointer"
-                  >Modifier →</label
-                >
-              </div>
-              <div class="address-card">
-                <div class="address-title">Domicile</div>
-                <div class="address-content">
-                  Pangui Peguy<br />
-                  Ecole des postes<br />
-                  Yaounde, Cameroun<br />
-                  Tél: +237 678 850 780
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Orders Page -->
-          <div id="orders-page" class="page-content">
-            <h2 class="page-title">Mes commandes</h2>
-            <p class="page-subtitle">
-              Consultez l'historique de toutes vos commandes
-            </p>
-
-            <div class="order-list">
-              <div class="order-item">
-                <div>
-                  <div class="order-info-label">Numéro de commande</div>
-                  <div class="order-info-value">#CMD-2024-0742</div>
-                </div>
-                <div>
-                  <div class="order-info-label">Date</div>
-                  <div class="order-info-value">02 Sep 2025</div>
-                </div>
-                <div>
-                  <div class="order-info-label">Total</div>
-                  <div class="order-info-value">25 000 000 fcfa</div>
-                </div>
-                <div>
-                  <div class="order-info-label">Statut</div>
-                  <span class="status-badge status-completed">Livrée</span>
-                </div>
-                <a href="#" class="btn-view">Voir détails</a>
-              </div>
-              <div class="order-item">
-                <div>
-                  <div class="order-info-label">Numéro de commande</div>
-                  <div class="order-info-value">#CMD-2024-0698</div>
-                </div>
-                <div>
-                  <div class="order-info-label">Date</div>
-                  <div class="order-info-value">18 Août 2025</div>
-                </div>
-                <div>
-                  <div class="order-info-label">Total</div>
-                  <div class="order-info-value">330 000 fcfa</div>
-                </div>
-                <div>
-                  <div class="order-info-label">Statut</div>
-                  <span class="status-badge status-cancelled">Annulée</span>
-                </div>
-                <a href="#" class="btn-view">Voir détails</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Profile Page -->
-          <div id="profile-page" class="page-content">
-            <h2 class="page-title">Informations personnelles</h2>
-            <p class="page-subtitle">Gérez vos informations de compte</p>
-
-            <div class="info-grid">
-              <div class="info-card">
-                <div class="info-card-header">
-                  <h3 class="info-card-title">Informations générales</h3>
-                  <a href="#" class="view-all-link">Modifier</a>
-                </div>
-                <div class="info-row">
-                  <div class="info-label">Nom complet</div>
-                  <div class="info-value">Pangui Pianne Peguy</div>
-                </div>
-                <div class="info-row">
-                  <div class="info-label">Email</div>
-                  <div class="info-value">panguipeguy678@gmail.com</div>
-                </div>
-                <div class="info-row">
-                  <div class="info-label">Téléphone</div>
-                  <div class="info-value">+237 678 850 780</div>
-                </div>
-                <div class="info-row">
-                  <div class="info-label">Date de naissance</div>
-                  <div class="info-value">06 janvier 2005</div>
-                </div>
-              </div>
-
-              <div class="info-card">
-                <div class="info-card-header">
-                  <h3 class="info-card-title">Préférences</h3>
-                  <a href="#" class="view-all-link">Modifier</a>
-                </div>
-                <div class="info-row">
-                  <div class="info-label">Langue</div>
-                  <div class="info-value">Français</div>
-                </div>
-                <div class="info-row">
-                  <div class="info-label">Devise</div>
-                  <div class="info-value">FCFA (fcfa)</div>
-                </div>
-                <div class="info-row">
-                  <div class="info-label">Newsletter</div>
-                  <div class="info-value">Abonné</div>
-                </div>
-                <div class="info-row">
-                  <div class="info-label">Notifications SMS</div>
-                  <div class="info-value">Activées</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="section">
-              <h3 class="section-title">Modifier mes informations</h3>
-              <form>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label class="form-label">Prénom</label>
-                    <input type="text" class="form-input" value="Pangui" />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Nom</label>
-                    <input type="text" class="form-input" value="Peguy" />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Email</label>
-                  <input
-                    type="email"
-                    class="form-input"
-                    value="panguipeguy678@gmail.com"
-                  />
-                </div>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label class="form-label">Téléphone</label>
-                    <input
-                      type="tel"
-                      class="form-input"
-                      value="+237 678 850 780"
-                    />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Date de naissance</label>
-                    <input type="date" class="form-input" value="2005-01-06" />
-                  </div>
-                </div>
-                <div class="form-actions">
-                  <button type="submit" class="btn-primary">
-                    Enregistrer les modifications
-                  </button>
-                  <button type="button" class="btn-secondary">Annuler</button>
-                </div>
-              </form>
-            </div>
-          </div>
-
-          <!-- Addresses Page -->
-          <div id="addresses-page" class="page-content">
-            <h2 class="page-title">Mes adresses</h2>
-            <p class="page-subtitle">
-              Gérez vos adresses de livraison et de facturation
-            </p>
-
-            <div class="section">
-              <div class="section-header">
-                <h3 class="section-title">Adresses enregistrées</h3>
-                <button class="btn-primary">+ Ajouter une adresse</button>
-              </div>
-
-              <div class="address-card">
-                <div
-                  style="
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: start;
-                  "
-                >
-                  <div>
-                    <div class="address-title">🏠 Domicile (Par défaut)</div>
-                    <div class="address-content">
-                      Pangui Peguy<br />
-                      Ecole des postes<br />
-                      Yaounde, Cameroun<br />
-                      Tél: +237 678 850 780
-                    </div>
-                  </div>
-                  <span class="status-badge status-completed">Par défaut</span>
-                </div>
-                <div class="address-actions">
-                  <a href="#">Modifier</a>
-                  <a href="#">Supprimer</a>
-                </div>
-              </div>
-
-              <div class="address-card">
-                <div class="address-title">🏢 Bureau</div>
-                <div class="address-content">
-                  Pangui Peguy<br />
-                  Carrefour Melen<br />
-                  Yaounde, Cameroun<br />
-                  Tél: +237 678 850 780
-                </div>
-                <div class="address-actions">
-                  <a href="#">Définir par défaut</a>
-                  <a href="#">Modifier</a>
-                  <a href="#">Supprimer</a>
-                </div>
-              </div>
-
-              <div class="address-card">
-                <div class="address-title">🏖️ Maison de vacances</div>
-                <div class="address-content">
-                  Pangui Peguy<br />
-                  78 Route de la Plage<br />
-                  06400 Cannes, France<br />
-                  Tél: +237 678 850 780
-                </div>
-                <div class="address-actions">
-                  <a href="#">Définir par défaut</a>
-                  <a href="#">Modifier</a>
-                  <a href="#">Supprimer</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="section">
-              <h3 class="section-title">Ajouter une nouvelle adresse</h3>
-              <form>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label class="form-label">Prénom *</label>
-                    <input type="text" class="form-input" required />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Nom *</label>
-                    <input type="text" class="form-input" required />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Adresse *</label>
-                  <input
-                    type="text"
-                    class="form-input"
-                    placeholder="Numéro et nom de rue"
-                    required
-                  />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Complément d'adresse</label>
-                  <input
-                    type="text"
-                    class="form-input"
-                    placeholder="Appartement, étage, etc."
-                  />
-                </div>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label class="form-label">Code postal *</label>
-                    <input type="text" class="form-input" required />
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">Ville *</label>
-                    <input type="text" class="form-input" required />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Pays *</label>
-                  <select class="form-select" required>
-                    <option>Cameroun</option>
-                    <option>France</option>
-                    <option>USA</option>
-                    <option>Canada</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Téléphone *</label>
-                  <input type="tel" class="form-input" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Type d'adresse</label>
-                  <select class="form-select">
-                    <option>Domicile</option>
-                    <option>Bureau</option>
-                    <option>Autre</option>
-                  </select>
-                </div>
-                <div class="form-actions">
-                  <button type="submit" class="btn-primary">
-                    Enregistrer l'adresse
-                  </button>
-                  <button type="button" class="btn-secondary">Annuler</button>
-                </div>
-              </form>
-            </div>
-          </div>
-
-          <!-- Wishlist Page -->
-          <div id="wishlist-page" class="page-content">
-            <h2 class="page-title">Liste de souhaits</h2>
-            <p class="page-subtitle">Retrouvez tous vos produits favoris</p>
-
-            <div class="wishlist-grid">
-              <div class="wishlist-item">
-                <div class="wishlist-image">
-                  <img
-                    src="./assets/images/Classic Brand Unisex Mountain Climbing Footwear Top Quality Wearable Outdoor Hiking Shoe.jpeg"
-                    alt=""
-                  />
-                </div>
-                <div class="wishlist-info">
-                  <div class="wishlist-title">
-                    Chaussures de randonnée étanches
-                  </div>
-                  <div class="wishlist-price">25 000 fcfa</div>
-                  <div class="wishlist-actions">
-                    <button class="btn-primary btn-small">
-                      Ajouter au panier
-                    </button>
-                    <button class="btn-icon">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        height="24px"
-                        viewBox="0 0 24 24"
-                        width="24px"
-                        fill="#EA3323"
-                      >
-                        <path d="M0 0h24v24H0V0z" fill="none" />
-                        <path
-                          d="M6 21h12V7H6v14zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="wishlist-item">
-                <div class="wishlist-image">
-                  <img
-                    src="./assets/images/Handgepaeck Reiserucksack Blau 40l Laptop Erweiterbar.jpeg"
-                    alt=""
-                  />
-                </div>
-                <div class="wishlist-info">
-                  <div class="wishlist-title">Sac à dos de voyage 40L</div>
-                  <div class="wishlist-price">15 000 fcfa</div>
-                  <div class="wishlist-actions">
-                    <button class="btn-primary btn-small">
-                      Ajouter au panier
-                    </button>
-                    <button class="btn-icon">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        height="24px"
-                        viewBox="0 0 24 24"
-                        width="24px"
-                        fill="#EA3323"
-                      >
-                        <path d="M0 0h24v24H0V0z" fill="none" />
-                        <path
-                          d="M6 21h12V7H6v14zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="wishlist-item">
-                <div class="wishlist-image">
-                  <img
-                    src="./assets/images/Orologio Smartwatch per Bambini, 1_8_ Intelligente Fitness Tracker per Ragazzi Ragazze con 100+ Modalità Sportive, Contapassi, Sveglia, Sonno,.jpeg"
-                    alt=""
-                  />
-                </div>
-                <div class="wishlist-info">
-                  <div class="wishlist-title">Montre connectée sportive</div>
-                  <div class="wishlist-price">30 000 fcfa</div>
-                  <div class="wishlist-actions">
-                    <button class="btn-primary btn-small">
-                      Ajouter au panier
-                    </button>
-                    <button class="btn-icon">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        height="24px"
-                        viewBox="0 0 24 24"
-                        width="24px"
-                        fill="#EA3323"
-                      >
-                        <path d="M0 0h24v24H0V0z" fill="none" />
-                        <path
-                          d="M6 21h12V7H6v14zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="wishlist-item">
-                <div class="wishlist-image">
-                  <img
-                    src="./assets/images/CamSolomon-Veste Imperméable pour Homme et Femme, Équipement de Protection, Respirant, Coupe-Vent,.jpeg"
-                    alt=""
-                  />
-                </div>
-                <div class="wishlist-info">
-                  <div class="wishlist-title">Veste imperméable outdoor</div>
-                  <div class="wishlist-price">10 000 fcfa</div>
-                  <div class="wishlist-actions">
-                    <button class="btn-primary btn-small">
-                      Ajouter au panier
-                    </button>
-                    <button class="btn-icon">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        height="24px"
-                        viewBox="0 0 24 24"
-                        width="24px"
-                        fill="#EA3323"
-                      >
-                        <path d="M0 0h24v24H0V0z" fill="none" />
-                        <path
-                          d="M6 21h12V7H6v14zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
-                        />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Security Page -->
-          <div id="security-page" class="page-content">
-            <h2 class="page-title">Sécurité</h2>
-            <p class="page-subtitle">Gérez la sécurité de votre compte</p>
-
-            <div class="alert alert-info">
-              💡 Pour votre sécurité, nous vous recommandons de changer votre
-              mot de passe régulièrement et d'activer l'authentification à deux
-              facteurs.
-            </div>
-
-            <div class="section">
-              <h3 class="section-title">Changer le mot de passe</h3>
-              <form>
-                <div class="form-group">
-                  <label class="form-label">Mot de passe actuel *</label>
-                  <input type="password" class="form-input" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label">Nouveau mot de passe *</label>
-                  <input type="password" class="form-input" required />
-                </div>
-                <div class="form-group">
-                  <label class="form-label"
-                    >Confirmer le nouveau mot de passe *</label
-                  >
-                  <input type="password" class="form-input" required />
-                </div>
-                <div class="form-actions">
-                  <button type="submit" class="btn-primary">
-                    Modifier le mot de passe
-                  </button>
-                </div>
-              </form>
-            </div>
-
-            <div class="section">
-              <div class="info-card">
-                <div class="info-card-header">
-                  <h3 class="info-card-title">
-                    Authentification à deux facteurs
-                  </h3>
-                  <span class="status-badge status-processing">Désactivée</span>
-                </div>
-                <p style="margin-bottom: 20px; color: #666; font-size: 14px">
-                  Ajoutez une couche de sécurité supplémentaire à votre compte
-                  en activant l'authentification à deux facteurs.
-                </p>
-                <button class="btn-primary">Activer la 2FA</button>
-              </div>
-            </div>
-
-            <div class="section">
-              <h3 class="section-title">Sessions actives</h3>
-              <div class="info-card">
-                <div class="info-row">
-                  <div class="info-label">Appareil actuel</div>
-                  <div class="info-value">
-                    💻 Windows - Chrome<br />
-                    <small style="color: #999"
-                      >Paris, France • Maintenant</small
-                    >
-                  </div>
-                </div>
-                <div class="info-row">
-                  <div class="info-label">Dernière session</div>
-                  <div class="info-value">
-                    📱 iPhone - Safari<br />
-                    <small style="color: #999"
-                      >Paris, France • Il y a 2 jours</small
-                    >
-                  </div>
-                </div>
-              </div>
-              <button class="btn-secondary" style="margin-top: 15px">
-                Déconnecter tous les autres appareils
-              </button>
-            </div>
-
-            <div class="section">
-              <h3 class="section-title" style="color: #dc3545">
-                Zone dangereuse
-              </h3>
-              <div class="info-card" style="border-color: #dc3545">
-                <h4 style="margin-bottom: 10px">Supprimer mon compte</h4>
-                <p style="margin-bottom: 20px; color: #666; font-size: 14px">
-                  Une fois votre compte supprimé, toutes vos données seront
-                  définitivement effacées. Cette action est irréversible.
-                </p>
-                <button
-                  class="btn-secondary"
-                  style="border-color: #dc3545; color: #dc3545"
-                >
-                  Supprimer mon compte
-                </button>
-              </div>
-            </div>
-          </div>
-        </main>
+  <header>
+    <div class="top-bar">
+      <p>Livraison Gratuite à partir de 50 000 CFA</p>
+      <div class="langue">
+        <i class="fa-solid fa-globe"></i>
+        <select id="lang-switch">
+          <option value="fr" selected>Français</option>
+          <option value="en">English</option>
+        </select>
       </div>
     </div>
 
-    <footer>
-      <div class="footer-container">
-        <div class="footer-grid">
-          <div class="footer-col">
-            <h3>SERVICE</h3>
-            <ul>
-              <li><a href="./faq.html">Questions fréquentes</a></li>
-              <li><a href="./about.html">About</a></li>
-              <li><a href="./cgv.html">Condition Generale de Vente</a></li>
-              <li><a href="./contact.html">Contact</a></li>
-            </ul>
+    <div class="main-header container">
+      <a href="./index.html">
+        <div class="logo">JERMA SHOPPING</div>
+      </a>
 
-            <b><h3>NOUS ENVOYONS AVEC</h3></b>
-            <img
-              class="img"
-              src="https://i.pinimg.com/736x/0c/a0/86/0ca086b10bbbb64516a3af8f70a51946.jpg"
-              alt=""
-            />
-          </div>
+      <nav class="nav-menu">
+        <a href="./men_page.html">HOMMES</a>
+        <a href="./women_page.html">FEMMES</a>
+        <a href="./enfant.html">ENFANTS</a>
+        <a href="./solde.html">SOLDES</a>
+      </nav>
 
-          <div class="footer-col">
-            <h3>CONTACT</h3>
-            <p>
-              <b>Soutien et conseils au :<br /></b>
-              <a href="tel:+237678850780">+237 678 850 780</a>
-            </p>
+      <div class="actions">
+        <a href="./recherche.html"><i class="fa-solid fa-magnifying-glass"></i></a>
+        <a href="./panier.html"><i class="fa-solid fa-cart-shopping"></i></a>
+        <div class="avatar" id="header-avatar">--</div>
+        <a href="#" id="logout-btn" onclick="handleLogout(event)" title="Se déconnecter">
+          <svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" height="24px" viewBox="0 0 24 24"
+            width="24px" fill="#000000">
+            <g>
+              <path d="M0,0h24v24H0V0z" fill="none" />
+            </g>
+            <g>
+              <g>
+                <polygon points="5,5 12,5 12,3 3,3 3,21 12,21 12,19 5,19" />
+                <polygon points="21,12 17,8 17,11 9,11 9,13 17,13 17,16" />
+              </g>
+            </g>
+          </svg>
+        </a>
+      </div>
 
-            <p>
-              <b>Ou écrivez-nous à :<br /></b>
-              <a href="mailto:peguy.pangui@jerma.cm">peguy.pangui@jerma.cm</a>
-            </p>
+      <button class="burger"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
 
-            <p><b>MODE DE PAIEMENT</b></p>
-            <div class="paiement">
-              <i class="fa-brands fa-cc-paypal"></i>
-              <i class="fa-brands fa-cc-visa"></i>
-              <i class="fa-brands fa-cc-mastercard"></i>
-              <img src="assets/images/logoMomo.png" class="payment-icon" />
-              <img src="assets/images/logoOM.png" class="payment-icon" />
+  <div class="container-tout">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-title">Navigation</div>
+        <ul class="menu">
+          <li>
+            <label class="menu-item" for="nav-dashboard">
+              <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+              Tableau de bord
+            </label>
+          </li>
+          <li>
+            <label class="menu-item" for="nav-orders">
+              <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+              Mes commandes
+            </label>
+          </li>
+          <li>
+            <label class="menu-item" for="nav-profile">
+              <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              Informations personnelles
+            </label>
+          </li>
+          <li>
+            <label class="menu-item" for="nav-addresses">
+              <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Adresses
+            </label>
+          </li>
+          <li>
+            <label class="menu-item" for="nav-wishlist">
+              <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                </path>
+              </svg>
+              Liste de souhaits
+            </label>
+          </li>
+          <li>
+            <label class="menu-item" for="nav-security">
+              <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Sécurité
+            </label>
+          </li>
+        </ul>
+
+        <!-- Bouton de déconnexion dans la sidebar -->
+        <div style="padding: 20px; margin-top: auto;">
+          <button onclick="handleLogout(event)" class="btn-secondary"
+            style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Se déconnecter
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Loading -->
+        <div id="loading-state" class="loading-spinner">
+          <i class="fa-solid fa-spinner"></i>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-state" class="error-message" style="display: none;">
+          <strong>Erreur :</strong> <span id="error-message-text"></span>
+        </div>
+
+        <!-- Dashboard Overview Page -->
+        <div id="dashboard-page" class="page-content" style="display: none;">
+          <!-- Message de bienvenue personnalisé -->
+          <div class="welcome-message" style="display: flex; align-items: center;">
+            <div class="user-avatar-large" id="welcome-avatar">--</div>
+            <div>
+              <h2>Bienvenue, <span id="welcome-name">Utilisateur</span> !</h2>
+              <p>Votre espace personnel JERMA SHOPPING</p>
             </div>
           </div>
 
-          <div class="footer-col">
-            <h3>SUIVEZ-NOUS</h3>
-            <div class="social">
-              <a href="#" aria-label="Facebook"
-                ><i class="fa-brands fa-facebook"></i
-              ></a>
-              <a href="#" aria-label="Instagram"
-                ><i class="fa-brands fa-instagram"></i
-              ></a>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Commandes totales</div>
+              <div class="stat-value" id="stat-total-orders">0</div>
             </div>
+            <div class="stat-card">
+              <div class="stat-label">En cours</div>
+              <div class="stat-value" id="stat-pending-orders">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Livrées</div>
+              <div class="stat-value" id="stat-delivered-orders">0</div>
+            </div>
+          </div>
 
-            <div class="avis">
-              <h3><p>AVIS BOUTIQUE</p></h3>
-              <div class="stars">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <span>5/5</span>
+          <div class="section">
+            <div class="section-header">
+              <h3 class="section-title">Commandes récentes</h3>
+              <label for="nav-orders" class="view-all-link" style="cursor: pointer">Voir tout →</label>
+            </div>
+            <div class="order-list" id="recent-orders">
+              <p style="color: #666; text-align: center; padding: 20px;">Aucune commande pour le moment</p>
+            </div>
+          </div>
+
+          <div class="section">
+            <div class="section-header">
+              <h3 class="section-title">Adresse de livraison principale</h3>
+              <label for="nav-addresses" class="view-all-link" style="cursor: pointer">Modifier →</label>
+            </div>
+            <div class="address-card" id="main-address">
+              <div class="address-title">Domicile</div>
+              <div class="address-content" id="address-content">
+                <span id="address-name">-</span><br />
+                <span id="address-line">-</span><br />
+                <span id="address-city">-</span><br />
+                Tél: <span id="address-phone">-</span>
               </div>
-            </div>
-
-            <h3><strong>JERMA SHOPPING INTERNATIONAL</strong></h3>
-            <div class="flags">
-              <img
-                src="https://flagcdn.com/cm.svg"
-                alt="Cameroun"
-                class="flag"
-              />
-              <img src="https://flagcdn.com/fr.svg" alt="France" class="flag" />
-              <img
-                src="https://flagcdn.com/us.svg"
-                alt="États-Unis"
-                class="flag"
-              />
-              <img src="https://flagcdn.com/cn.svg" alt="Chine" class="flag" />
-              <img src="https://flagcdn.com/jp.svg" alt="Japon" class="flag" />
             </div>
           </div>
         </div>
+
+        <!-- Orders Page -->
+        <div id="orders-page" class="page-content">
+          <h2 class="page-title">Mes commandes</h2>
+          <p class="page-subtitle">Consultez l'historique de toutes vos commandes</p>
+
+          <div class="order-list" id="all-orders">
+            <p style="color: #666; text-align: center; padding: 20px;">Aucune commande pour le moment</p>
+          </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile-page" class="page-content">
+          <h2 class="page-title">Informations personnelles</h2>
+          <p class="page-subtitle">Gérez vos informations de compte</p>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <div class="info-card-header">
+                <h3 class="info-card-title">Informations générales</h3>
+              </div>
+              <div class="info-row">
+                <div class="info-label">Nom complet</div>
+                <div class="info-value" id="info-fullname">-</div>
+              </div>
+              <div class="info-row">
+                <div class="info-label">Email</div>
+                <div class="info-value" id="info-email">-</div>
+              </div>
+              <div class="info-row">
+                <div class="info-label">Téléphone</div>
+                <div class="info-value" id="info-phone">-</div>
+              </div>
+              <div class="info-row">
+                <div class="info-label">Adresse</div>
+                <div class="info-value" id="info-address">-</div>
+              </div>
+              <div class="info-row">
+                <div class="info-label">Membre depuis</div>
+                <div class="info-value" id="info-member-since">-</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title">Modifier mes informations</h3>
+            <form id="profile-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Prénom</label>
+                  <input type="text" class="form-input" id="edit-prenom" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nom</label>
+                  <input type="text" class="form-input" id="edit-nom" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" id="edit-email" disabled style="background: #f0f0f0;" />
+                <small style="color: #999;">L'email ne peut pas être modifié</small>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Téléphone</label>
+                  <input type="tel" class="form-input" id="edit-telephone" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Adresse</label>
+                  <input type="text" class="form-input" id="edit-adresse" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                  Enregistrer les modifications
+                </button>
+                <button type="button" class="btn-secondary" onclick="loadUserProfile()">Annuler</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Addresses Page -->
+        <div id="addresses-page" class="page-content">
+          <h2 class="page-title">Mes adresses</h2>
+          <p class="page-subtitle">Gérez vos adresses de livraison</p>
+
+          <div class="section">
+            <div class="address-card">
+              <div class="address-title">🏠 Adresse principale</div>
+              <div class="address-content">
+                <span id="addr-fullname">-</span><br />
+                <span id="addr-line">-</span><br />
+                <span id="addr-city">-</span><br />
+                Tél: <span id="addr-phone">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wishlist Page -->
+        <div id="wishlist-page" class="page-content">
+          <h2 class="page-title">Liste de souhaits</h2>
+          <p class="page-subtitle">Retrouvez tous vos produits favoris</p>
+
+          <div class="wishlist-grid" id="wishlist-items">
+            <p style="color: #666; text-align: center; padding: 40px; grid-column: 1/-1;">
+              Votre liste de souhaits est vide
+            </p>
+          </div>
+        </div>
+
+        <!-- Security Page -->
+        <div id="security-page" class="page-content">
+          <h2 class="page-title">Sécurité</h2>
+          <p class="page-subtitle">Gérez la sécurité de votre compte</p>
+
+          <div class="alert alert-info">
+            💡 Pour votre sécurité, nous vous recommandons de changer votre mot de passe régulièrement.
+          </div>
+
+          <div class="section">
+            <h3 class="section-title">Changer le mot de passe</h3>
+            <form id="password-form">
+              <div class="form-group">
+                <label class="form-label">Mot de passe actuel *</label>
+                <input type="password" class="form-input" id="current-password" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nouveau mot de passe *</label>
+                <input type="password" class="form-input" id="new-password" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirmer le nouveau mot de passe *</label>
+                <input type="password" class="form-input" id="confirm-password" required />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-primary">
+                  Modifier le mot de passe
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="section">
+            <h3 class="section-title">Informations de session</h3>
+            <div class="info-card">
+              <div class="info-row">
+                <div class="info-label">Connecté en tant que</div>
+                <div class="info-value" id="session-email">-</div>
+              </div>
+              <div class="info-row">
+                <div class="info-label">ID Utilisateur</div>
+                <div class="info-value" id="session-id">-</div>
+              </div>
+            </div>
+            <button class="btn-secondary" style="margin-top: 15px;" onclick="handleLogout(event)">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Déconnecter cet appareil
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-title">À propos</h4>
+          <ul>
+            <li><a href="./about.html">Qui sommes-nous</a></li>
+            <li><a href="./cgv.html">CGV</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">Aide</h4>
+          <ul>
+            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="#">Livraison</a></li>
+            <li><a href="#">Retours</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-title">Suivez-nous</h4>
+          <div class="social-icons">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          </div>
+        </div>
       </div>
-    </footer>
-  </body>
+      <div class="footer-bottom">
+        <p>© 2025 JERMA SHOPPING. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="./assets/js/api.js"></script>
+  <script>
+    // Variables globales
+    let currentUser = null;
+
+    /**
+     * Initialisation au chargement de la page
+     */
+    document.addEventListener('DOMContentLoaded', async function () {
+      // Vérifier si l'utilisateur est connecté
+      if (!API.isLoggedIn()) {
+        window.location.href = './connexion.html';
+        return;
+      }
+
+      // Charger les données de l'utilisateur
+      await loadUserData();
+    });
+
+    /**
+     * Charger toutes les données de l'utilisateur
+     */
+    async function loadUserData() {
+      try {
+        showLoading();
+
+        // 1. Récupérer le profil de l'utilisateur depuis l'API
+        const profile = await API.getProfil();
+
+        if (!profile || !profile.id) {
+          throw new Error('Impossible de récupérer le profil');
+        }
+
+        currentUser = profile;
+
+        // 2. Afficher les données
+        displayUserData(currentUser);
+
+        // 3. Charger les commandes
+        await loadUserOrders();
+
+        hideLoading();
+        document.getElementById('dashboard-page').style.display = 'block';
+
+      } catch (error) {
+        console.error('Erreur chargement données:', error);
+
+        // Si erreur d'authentification, essayer avec les données locales
+        const localUser = API.getCurrentUser();
+        if (localUser) {
+          currentUser = localUser;
+          displayUserData(currentUser);
+          hideLoading();
+          document.getElementById('dashboard-page').style.display = 'block';
+        } else {
+          showError('Impossible de charger vos données. Veuillez vous reconnecter.');
+          setTimeout(() => {
+            API.clearToken();
+            localStorage.removeItem('user');
+            window.location.href = './connexion.html';
+          }, 3000);
+        }
+      }
+    }
+
+    /**
+     * Afficher les données de l'utilisateur dans l'interface
+     */
+    function displayUserData(user) {
+      if (!user) return;
+
+      // Initiales pour l'avatar
+      const initials = getInitials(user.prenom, user.nom);
+
+      // Header avatar
+      document.getElementById('header-avatar').textContent = initials;
+
+      // Welcome section
+      document.getElementById('welcome-avatar').textContent = initials;
+      document.getElementById('welcome-name').textContent = user.prenom || user.nom || 'Utilisateur';
+
+      // Page Profil - Informations affichées
+      document.getElementById('info-fullname').textContent = `${user.prenom || ''} ${user.nom || ''}`.trim() || '-';
+      document.getElementById('info-email').textContent = user.email || '-';
+      document.getElementById('info-phone').textContent = user.telephone || '-';
+      document.getElementById('info-address').textContent = user.adresse || '-';
+
+      // Date d'inscription
+      if (user.created_at) {
+        const date = new Date(user.created_at);
+        document.getElementById('info-member-since').textContent = date.toLocaleDateString('fr-FR', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+
+      // Formulaire d'édition
+      document.getElementById('edit-prenom').value = user.prenom || '';
+      document.getElementById('edit-nom').value = user.nom || '';
+      document.getElementById('edit-email').value = user.email || '';
+      document.getElementById('edit-telephone').value = user.telephone || '';
+      document.getElementById('edit-adresse').value = user.adresse || '';
+
+      // Page Adresses
+      document.getElementById('addr-fullname').textContent = `${user.prenom || ''} ${user.nom || ''}`.trim() || '-';
+      document.getElementById('addr-line').textContent = user.adresse || '-';
+      document.getElementById('addr-city').textContent = 'Cameroun';
+      document.getElementById('addr-phone').textContent = user.telephone || '-';
+
+      // Adresse principale (dashboard)
+      document.getElementById('address-name').textContent = `${user.prenom || ''} ${user.nom || ''}`.trim() || '-';
+      document.getElementById('address-line').textContent = user.adresse || '-';
+      document.getElementById('address-city').textContent = 'Cameroun';
+      document.getElementById('address-phone').textContent = user.telephone || '-';
+
+      // Page Sécurité
+      document.getElementById('session-email').textContent = user.email || '-';
+      document.getElementById('session-id').textContent = user.id ? `#${user.id}` : '-';
+
+      // Mise à jour du titre de la page
+      document.title = `Mon Compte - ${user.prenom || 'Utilisateur'} | JERMA SHOPPING`;
+    }
+
+    /**
+     * Charger les commandes de l'utilisateur
+     */
+    async function loadUserOrders() {
+      try {
+        const commandes = await API.getMesCommandes();
+
+        if (commandes && Array.isArray(commandes) && commandes.length > 0) {
+          // Statistiques
+          document.getElementById('stat-total-orders').textContent = commandes.length;
+          document.getElementById('stat-pending-orders').textContent =
+            commandes.filter(c => c.statut === 'en_cours' || c.statut === 'pending').length;
+          document.getElementById('stat-delivered-orders').textContent =
+            commandes.filter(c => c.statut === 'livree' || c.statut === 'completed').length;
+
+          // Afficher les commandes récentes (3 dernières)
+          displayOrders(commandes.slice(0, 3), 'recent-orders');
+
+          // Afficher toutes les commandes
+          displayOrders(commandes, 'all-orders');
+        }
+      } catch (error) {
+        console.log('Aucune commande trouvée:', error.message);
+      }
+    }
+
+    /**
+     * Afficher les commandes
+     */
+    function displayOrders(orders, containerId) {
+      const container = document.getElementById(containerId);
+      if (!orders || orders.length === 0) {
+        container.innerHTML = '<p style="color: #666; text-align: center; padding: 20px;">Aucune commande pour le moment</p>';
+        return;
+      }
+
+      container.innerHTML = orders.map(order => `
+        <div class="order-item">
+          <div>
+            <div class="order-info-label">Numéro de commande</div>
+            <div class="order-info-value">#CMD-${order.id}</div>
+          </div>
+          <div>
+            <div class="order-info-label">Date</div>
+            <div class="order-info-value">${formatDate(order.created_at)}</div>
+          </div>
+          <div>
+            <div class="order-info-label">Total</div>
+            <div class="order-info-value">${formatPrice(order.total)} FCFA</div>
+          </div>
+          <div>
+            <div class="order-info-label">Statut</div>
+            <span class="status-badge ${getStatusClass(order.statut)}">${getStatusLabel(order.statut)}</span>
+          </div>
+          <a href="#" class="btn-view">Voir</a>
+        </div>
+      `).join('');
+    }
+
+    /**
+     * Obtenir les initiales
+     */
+    function getInitials(prenom, nom) {
+      let initials = '';
+      if (prenom) initials += prenom.charAt(0).toUpperCase();
+      if (nom) initials += nom.charAt(0).toUpperCase();
+      return initials || '??';
+    }
+
+    /**
+     * Formater une date
+     */
+    function formatDate(dateStr) {
+      if (!dateStr) return '-';
+      const date = new Date(dateStr);
+      return date.toLocaleDateString('fr-FR', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    /**
+     * Formater un prix
+     */
+    function formatPrice(price) {
+      if (!price) return '0';
+      return new Intl.NumberFormat('fr-FR').format(price);
+    }
+
+    /**
+     * Obtenir la classe CSS du statut
+     */
+    function getStatusClass(status) {
+      const classes = {
+        'pending': 'status-processing',
+        'en_cours': 'status-shipped',
+        'livree': 'status-completed',
+        'completed': 'status-completed',
+        'annulee': 'status-cancelled',
+        'cancelled': 'status-cancelled'
+      };
+      return classes[status] || 'status-processing';
+    }
+
+    /**
+     * Obtenir le libellé du statut
+     */
+    function getStatusLabel(status) {
+      const labels = {
+        'pending': 'En attente',
+        'en_cours': 'En cours',
+        'livree': 'Livrée',
+        'completed': 'Livrée',
+        'annulee': 'Annulée',
+        'cancelled': 'Annulée'
+      };
+      return labels[status] || status;
+    }
+
+    /**
+     * Afficher le loading
+     */
+    function showLoading() {
+      document.getElementById('loading-state').style.display = 'flex';
+      document.getElementById('error-state').style.display = 'none';
+      document.getElementById('dashboard-page').style.display = 'none';
+    }
+
+    /**
+     * Cacher le loading
+     */
+    function hideLoading() {
+      document.getElementById('loading-state').style.display = 'none';
+    }
+
+    /**
+     * Afficher une erreur
+     */
+    function showError(message) {
+      document.getElementById('loading-state').style.display = 'none';
+      document.getElementById('error-state').style.display = 'block';
+      document.getElementById('error-message-text').textContent = message;
+    }
+
+    /**
+     * Gestion du formulaire de profil
+     */
+    document.getElementById('profile-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const btn = this.querySelector('.btn-primary');
+      const originalText = btn.textContent;
+      btn.textContent = 'Enregistrement...';
+      btn.disabled = true;
+
+      try {
+        const data = {
+          nom: document.getElementById('edit-nom').value,
+          prenom: document.getElementById('edit-prenom').value,
+          telephone: document.getElementById('edit-telephone').value,
+          adresse: document.getElementById('edit-adresse').value
+        };
+
+        await API.updateProfil(data);
+
+        // Mettre à jour les données locales
+        currentUser = { ...currentUser, ...data };
+        localStorage.setItem('user', JSON.stringify(currentUser));
+
+        displayUserData(currentUser);
+        alert('Profil mis à jour avec succès !');
+
+      } catch (error) {
+        alert('Erreur lors de la mise à jour : ' + error.message);
+      } finally {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    });
+
+    /**
+     * Gestion de la déconnexion
+     */
+    async function handleLogout(event) {
+      if (event) event.preventDefault();
+
+      if (!confirm('Voulez-vous vraiment vous déconnecter ?')) {
+        return;
+      }
+
+      try {
+        await API.logout();
+        console.log('✅ Déconnexion réussie');
+      } catch (error) {
+        console.error('❌ Erreur:', error);
+      } finally {
+        // TOUJOURS nettoyer le localStorage
+        API.clearToken();
+        localStorage.removeItem('user');
+        localStorage.removeItem('session_id');
+
+        console.log('🧹 Session nettoyée');
+        window.location.href = './connexion.html?logout=true';
+      }
+    }
+  </script>
+</body>
+
 </html>

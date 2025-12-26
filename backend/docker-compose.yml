@@ -56,6 +56,12 @@ services:
       - dbdata:/var/lib/mysql
     networks:
       - delivery-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 
   # PhpMyAdmin (Optional - for database management)
   phpmyadmin:

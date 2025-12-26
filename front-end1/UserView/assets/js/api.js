@@ -4,7 +4,7 @@
  */
 
 const API = {
-    baseUrl: 'http://localhost:8000/api',
+    baseUrl: 'http://localhost:8001/api',
 
     // Session ID pour le panier (anonyme)
     sessionId: localStorage.getItem('session_id') || (() => {

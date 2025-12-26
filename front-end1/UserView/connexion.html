@@ -325,9 +325,22 @@
             }
         });
 
-        // Si déjà connecté, rediriger
-        if (API.isLoggedIn()) {
-            window.location.href = './dashboad_user.html';
+        // Vérifier les paramètres URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const fromLogout = urlParams.get('logout');
+        const redirect = urlParams.get('redirect');
+
+        // Si déjà connecté ET pas de logout récent, rediriger
+        if (API.isLoggedIn() && !fromLogout) {
+            // Utiliser la page de redirection ou le dashboard par défaut
+            const targetPage = redirect ? decodeURIComponent(redirect) : './dashboad_user.html';
+            window.location.href = targetPage;
+        }
+
+        // Si venant d'un logout, effacer l'URL
+        if (fromLogout) {
+            // Nettoyer l'URL sans recharger la page
+            window.history.replaceState({}, document.title, window.location.pathname);
         }
     </script>
 </body>

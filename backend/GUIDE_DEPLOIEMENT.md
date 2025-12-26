@@ -72,76 +72,71 @@ delivery-api/
 - **Docker Compose** (inclus avec Docker Desktop)
 - **Git** (optionnel)
 
-### Étapes de Déploiement
+### ✨ Déploiement Automatique en 1 Commande
 
-#### 1. Cloner/Copier le projet
+**Tout se fait automatiquement !**
 
-```bash
-cd d:\MAGIE
-# Le projet est déjà en place dans delivery-api/
+#### Option 1 : Script PowerShell (Recommandé)
+
+```powershell
+cd d:\MAGIE\progweb\TP_Livraison\backend
+.\start.ps1
 ```
 
-#### 2. Copier le fichier d'environnement
+#### Option 2 : Docker Compose Direct
 
-```bash
-cd delivery-api
-copy .env.example .env
-```
-
-#### 3. Démarrer les conteneurs Docker
-
-```bash
+```powershell
+cd d:\MAGIE\progweb\TP_Livraison\backend
 docker-compose up -d --build
 ```
 
-Cette commande va :
-- ✅ Construire l'image PHP 8.2 avec Laravel
-- ✅ Démarrer le conteneur MySQL 8.0
-- ✅ Démarrer le conteneur Nginx
-- ✅ Démarrer PhpMyAdmin (optionnel)
+### 🎯 Ce qui se passe automatiquement
 
-#### 4. Installer les dépendances Composer
+La commande `docker-compose up -d --build` lance un processus automatisé complet :
 
-```bash
-docker-compose exec app composer install
-```
+1. ✅ **Construction** de l'image PHP 8.2 avec Laravel
+2. ✅ **Démarrage** du conteneur MySQL 8.0 avec healthcheck
+3. ✅ **Démarrage** du conteneur Nginx (port 8001)
+4. ✅ **Démarrage** de PhpMyAdmin (port 8080)
+5. ✅ **Installation** automatique des dépendances Composer
+6. ✅ **Génération** automatique de la clé Laravel
+7. ✅ **Exécution** automatique des migrations (base réinitialisée)
+8. ✅ **Remplissage** automatique de TOUTES les tables avec **20 données chacune** !
+9. ✅ **Génération** automatique de la documentation Swagger
+10. ✅ **Démarrage** de l'API
 
-#### 5. Générer la clé d'application
+**Temps total : ~1-2 minutes au premier démarrage, ~30 secondes ensuite**
 
-```bash
-docker-compose exec app php artisan key:generate
-```
+### 📊 Données Automatiquement Créées
 
-#### 6. Exécuter les migrations
+Au démarrage, le système remplit automatiquement la base avec :
 
-```bash
-docker-compose exec app php artisan migrate
-```
+- **20 Livreurs** (avec coordonnées GPS, véhicules variés)
+- **20 Commandes** (avec différents statuts)
+- **20 Livraisons** (à différentes étapes)
+- **20 Preuves de livraison** (photos, signatures, QR codes)
 
-#### 7. (Optionnel) Insérer des données de test
-
-```bash
-docker-compose exec app php artisan db:seed
-```
-
-#### 8. Créer le lien de stockage
-
-```bash
-docker-compose exec app php artisan storage:link
-```
+**Total : 80 enregistrements** créés automatiquement pour tester immédiatement l'API !
 
 ---
 
 ## 🌐 URLs d'Accès
 
-Après le déploiement, l'application est accessible sur :
+Après le déploiement, l'application est automatiquement accessible sur :
 
 | Service | URL | Description |
 |---------|-----|-------------|
-| **API** | `http://localhost:8000/api` | Endpoint principal |
-| **Health Check** | `http://localhost:8000/api/health` | Vérification santé |
-| **Documentation Swagger** | `http://localhost:8000/api/documentation` | API Docs |
-| **PhpMyAdmin** | `http://localhost:8080` | Gestion BDD |
+| **🌐 Swagger UI** | **`http://localhost:8001/api/documentation`** | **Documentation API Interactive** |
+| **📡 API Base** | `http://localhost:8001/api` | Endpoint principal de l'API |
+| **❤️ Health Check** | `http://localhost:8001/api/health` | Vérification de l'état de l'API |
+| **🗄️ PhpMyAdmin** | `http://localhost:8080` | Interface de gestion MySQL |
+| **📊 API JSON Spec** | `http://localhost:8001/docs/api-docs.json` | Spécification OpenAPI |
+
+### 🎯 URL Principale à Retenir
+
+**Swagger UI** : [http://localhost:8001/api/documentation](http://localhost:8001/api/documentation)
+
+C'est ici que vous pouvez tester tous les endpoints de l'API de manière interactive !
 
 ---
 
@@ -239,7 +234,7 @@ DB_PASSWORD=delivery_password
 
 # Swagger
 L5_SWAGGER_GENERATE_ALWAYS=true
-L5_SWAGGER_CONST_HOST=http://localhost:8000/api
+L5_SWAGGER_CONST_HOST=http://localhost:8001/api
 ```
 
 ### Configuration Nginx (docker/nginx/conf.d/app.conf)

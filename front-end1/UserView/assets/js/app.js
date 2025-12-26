@@ -53,6 +53,12 @@ const App = {
 
     // Ajouter au panier
     async addToCart(productId, quantity = 1) {
+        // Vérifier si l'utilisateur est connecté
+        if (!API.isLoggedIn()) {
+            this.showLoginModal();
+            return;
+        }
+
         try {
             // Animation du bouton
             const btn = event?.target?.closest('.add-to-cart');
@@ -234,6 +240,126 @@ const App = {
 
         // Réattacher les événements
         this.setupEventListeners();
+    },
+
+    // Afficher la modal de connexion
+    showLoginModal() {
+        // Supprimer modal existante
+        const existingModal = document.querySelector('.login-modal');
+        if (existingModal) existingModal.remove();
+
+        const modal = document.createElement('div');
+        modal.className = 'login-modal';
+        modal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        `;
+
+        modal.innerHTML = `
+            <div style="
+                background: white;
+                padding: 40px;
+                border-radius: 12px;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+                max-width: 400px;
+                width: 90%;
+                text-align: center;
+                animation: slideDown 0.3s ease;
+            ">
+                <i class="fa-solid fa-lock" style="font-size: 48px; color: #3B82F6; margin-bottom: 20px;"></i>
+                <h2 style="margin: 0 0 15px 0; color: #333; font-size: 24px;">Connexion requise</h2>
+                <p style="color: #666; margin-bottom: 30px; line-height: 1.6;">
+                    Vous devez être connecté pour ajouter des produits au panier.
+                </p>
+                <div style="display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn-login" style="
+                        padding: 12px 24px;
+                        background: #3B82F6;
+                        color: white;
+                        border: none;
+                        border-radius: 6px;
+                        cursor: pointer;
+                        font-size: 16px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        transition: background 0.3s;
+                    ">
+                        Se connecter
+                    </button>
+                    <button class="btn-cancel" style="
+                        padding: 12px 24px;
+                        background: #E5E7EB;
+                        color: #374151;
+                        border: none;
+                        border-radius: 6px;
+                        cursor: pointer;
+                        font-size: 16px;
+                        font-weight: 500;
+                        font-family: 'Poppins', sans-serif;
+                        transition: background 0.3s;
+                    ">
+                        Annuler
+                    </button>
+                </div>
+            </div>
+        `;
+
+        // Ajouter styles d'animation
+        if (!document.querySelector('#modal-animations')) {
+            const style = document.createElement('style');
+            style.id = 'modal-animations';
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                @keyframes slideDown {
+                    from { transform: translateY(-20px); opacity: 0; }
+                    to { transform: translateY(0); opacity: 1; }
+                }
+                @keyframes fadeOut {
+                    from { opacity: 1; }
+                    to { opacity: 0; }
+                }
+                .btn-login:hover {
+                    background: #2563EB !important;
+                }
+                .btn-cancel:hover {
+                    background: #D1D5DB !important;
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        document.body.appendChild(modal);
+
+        // Événement bouton connexion
+        modal.querySelector('.btn-login').addEventListener('click', () => {
+            window.location.href = './connexion.html?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+        });
+
+        // Événement bouton annuler
+        modal.querySelector('.btn-cancel').addEventListener('click', () => {
+            modal.style.animation = 'fadeOut 0.3s ease';
+            setTimeout(() => modal.remove(), 300);
+        });
+
+        // Clic en dehors de la modal
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => modal.remove(), 300);
+            }
+        });
     }
 };
 
