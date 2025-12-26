@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="./assets/css/header.css" />
+    <link rel="stylesheet" href="./assets/css/panier.css" />
+    <link rel="stylesheet" href="./assets/css/footer.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <div class="top-bar">
+        <p>Livraison Gratuite à partir de 50 000 CFA</p>
+
+        <div class="langue">
+          <i class="fa-solid fa-globe"></i>
+          <select id="lang-switch">
+            <option value="fr" selected>Français</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="main-header container">
+        <a href="./index.html"><div class="logo">JERMA SHOPPING</div></a>
+
+        <nav class="nav-menu">
+          <a href="./men_page.html">HOMMES</a>
+          <a href="./women_page.html">FEMMES</a>
+          <a href="#">ENFANTS</a>
+          <a href="./solde.html">SOLDES</a>
+        </nav>
+
+        <div class="actions">
+          <a href="./recherche.html"
+            ><i class="fa-solid fa-magnifying-glass"></i
+          ></a>
+          <a href="./panier.html"><i class="fa-solid fa-cart-shopping"></i></a>
+          <a href="./connexion.html"><i class="fa-regular fa-user"></i></a>
+        </div>
+
+        <button class="burger"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </header>
+    <div class="container-total">
+      <h1>Panier</h1>
+
+      <div class="cart-layout">
+        <div>
+          <div class="cart-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Produit</th>
+                  <th>Prix unitaire</th>
+                  <th>Quantité</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="product-cell">
+                      <div class="product-image">
+                        <img
+                          src="./assets/images/ensemble-costume-homme-veste-deux-boutons-pantalon-noir--bw0283-01.jpg"
+                          alt=""
+                        />
+                      </div>
+                      <div class="product-info">
+                        <h3>Ensemble costume noir homme</h3>
+                        <div class="product-variant">
+                          weathered brown (weathered brown) / 46
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="unit-price-cell">65000 fcfa</td>
+                  <td class="quantity-cell">
+                    <input
+                      type="number"
+                      class="quantity-input"
+                      value="2"
+                      min="1"
+                    />
+                    <a class="remove-link">Supprimer</a>
+                  </td>
+                  <td class="total-cell">130000 fcfa</td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="product-cell">
+                      <div class="product-image">
+                        <img src="./assets/images/tennis.png" alt="" />
+                      </div>
+                      <div class="product-info">
+                        <h3>
+                          Chaussures noir et blanche tres confortable et syler
+                        </h3>
+                        <div class="product-variant">Vans / 44</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="unit-price-cell">15000 fcfa</td>
+                  <td class="quantity-cell">
+                    <input
+                      type="number"
+                      class="quantity-input"
+                      value="2"
+                      min="1"
+                    />
+                    <a class="remove-link">Supprimer</a>
+                  </td>
+                  <td class="total-cell">30000 fcfa</td>
+                </tr>
+              </tbody>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="product-cell">
+                      <div class="product-image">
+                        <img
+                          src="./assets/images/d06b2230aefc77e153f9aa2a4a9c8a3e.jpg"
+                          alt=""
+                        />
+                      </div>
+                      <div class="product-info">
+                        <h3>Ensemble costume vert homme</h3>
+                        <div class="product-variant">
+                          weathered brown (weathered brown) / 46
+                        </div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="unit-price-cell">85000 fcfa</td>
+                  <td class="quantity-cell">
+                    <input
+                      type="number"
+                      class="quantity-input"
+                      value="2"
+                      min="1"
+                    />
+                    <a class="remove-link">Supprimer</a>
+                  </td>
+                  <td class="total-cell">170000 fcfa</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sidebar">
+            <div class="summary-box">
+              <div class="summary-total">
+                <span>Total</span>
+                <span>330000 fcfa</span>
+              </div>
+
+              <div class="summary-note">
+                Taxes incluses. <a href="#">Frais d'expédition</a> calculés à
+                l'étape de paiement.
+              </div>
+
+              <a href="./page-commande.html">
+                <button class="checkout-btn">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="white">
+                    <rect
+                      x="3"
+                      y="4"
+                      width="10"
+                      height="9"
+                      rx="1"
+                      stroke="white"
+                      stroke-width="1.5"
+                      fill="none"
+                    />
+                    <path
+                      d="M5 7 L5 4 C5 2.3 6.3 1 8 1 C9.7 1 11 2.3 11 4 L11 7"
+                      stroke="white"
+                      stroke-width="1.5"
+                      fill="none"
+                    />
+                  </svg>
+                  PASSER LA COMMANDE
+                </button>
+              </a>
+
+              <div class="payment-methods">
+                <p>Nous acceptons</p>
+                <div class="payment-icons">
+                  <div class="payment-icon1" style="color: #003087">PayPal</div>
+                  <div class="payment-icon1" style="color: #1a1f71">VISA</div>
+                  <div class="payment-icon1" style="color: #eb001b">●●</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="footer-container">
+          <div class="footer-grid">
+            <div class="footer-col">
+              <h3>SERVICE</h3>
+              <ul>
+                <li><a href="./faq.html">Questions fréquentes</a></li>
+                <li><a href="./about.html">About</a></li>
+                <li><a href="./cgv.html">Condition Generale de Vente</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+              </ul>
+
+              <b><h3>NOUS ENVOYONS AVEC</h3></b>
+              <img
+                class="img"
+                src="https://i.pinimg.com/736x/0c/a0/86/0ca086b10bbbb64516a3af8f70a51946.jpg"
+                alt=""
+              />
+            </div>
+
+            <div class="footer-col">
+              <h3>CONTACT</h3>
+              <p>
+                <b>Soutien et conseils au :<br /></b>
+                <a href="tel:+237678850780">+237 678 850 780</a>
+              </p>
+
+              <p>
+                <b>Ou écrivez-nous à :<br /></b>
+                <a href="mailto:peguy.pangui@jerma.cm">peguy.pangui@jerma.cm</a>
+              </p>
+
+              <p><b>MODE DE PAIEMENT</b></p>
+              <div class="paiement">
+                <i class="fa-brands fa-cc-paypal"></i>
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <img src="assets/images/logoMomo.png" class="payment-icon" />
+                <img src="assets/images/logoOM.png" class="payment-icon" />
+              </div>
+            </div>
+
+            <div class="footer-col">
+              <h3>SUIVEZ-NOUS</h3>
+              <div class="social">
+                <a href="#" aria-label="Facebook"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <a href="#" aria-label="Instagram"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+              </div>
+
+              <div class="avis">
+                <h3><p>AVIS BOUTIQUE</p></h3>
+                <div class="stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <span>5/5</span>
+                </div>
+              </div>
+
+              <h3><strong>JERMA SHOPPING INTERNATIONAL</strong></h3>
+              <div class="flags">
+                <img
+                  src="https://flagcdn.com/cm.svg"
+                  alt="Cameroun"
+                  class="flag"
+                />
+                <img
+                  src="https://flagcdn.com/fr.svg"
+                  alt="France"
+                  class="flag"
+                />
+                <img
+                  src="https://flagcdn.com/us.svg"
+                  alt="États-Unis"
+                  class="flag"
+                />
+                <img
+                  src="https://flagcdn.com/cn.svg"
+                  alt="Chine"
+                  class="flag"
+                />
+                <img
+                  src="https://flagcdn.com/jp.svg"
+                  alt="Japon"
+                  class="flag"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

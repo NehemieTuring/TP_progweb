@@ -1,0 +1,411 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f5f5;
+    padding: 40px 20px;
+    padding-top: 120px; 
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+.product-image {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    background-color: #f0f0f0;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: black;
+    color: white;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.discount-badge {
+    position: absolute;
+    top: 45px;
+    left: 10px;
+    background: white;
+    color: #d32f2f;
+    border: 1px solid #d32f2f;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-brand {
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    color: #000;
+    letter-spacing: 0.5px;
+}
+
+.product-description {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.rating {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 8px;
+}
+.star {
+    color: #ffa726;
+    font-size: 14px;
+}
+
+.star.empty {
+    color: #ddd;
+}
+
+.availability {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.colors {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+    align-items: center;
+}
+
+.color-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.color-dot:hover {
+    transform: scale(1.15);
+    border-color: #333;
+}
+
+.color-gray { background-color: #b8b8b8; }
+.color-navy { background-color: #1a3a52; }
+.color-green { background-color: #2d5a3d; }
+.color-olive { background-color: #6b7d3d; }
+.color-black { background-color: #000; }
+.color-red { background-color: #c4302b; }
+.color-brown { background-color: #8b4513; }
+.color-blue { background-color: #2196f3; }
+.color-beige { background-color: #d4b896; }
+
+.prices {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.original-price {
+    font-size: 16px;
+    color: #999;
+    text-decoration: line-through;
+    font-weight: 500;
+}
+
+.sale-price {
+    font-size: 20px;
+    color: #d32f2f;
+    font-weight: 700;
+}
+
+.add-to-cart {
+    width: 100%;
+    background-color: #1b4d3e;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.add-to-cart:hover {
+    background-color: #143729;
+}
+
+.add-to-cart:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 992px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        padding: 20px 15px;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .product-image {
+        height: 280px;
+    }
+}
+/* STYLES POUR LE PANNEAU DE FILTRES */
+
+/* Structure principale avec sidebar */
+.container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Sidebar des filtres */
+.filters-sidebar {
+    width: 250px;
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.filters-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Section de filtre */
+.filter-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.filter-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.filter-heading {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Options de filtre */
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Checkbox personnalisée */
+.filter-checkbox {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    padding-left: 28px;
+    font-size: 13px;
+    color: #666;
+    user-select: none;
+}
+
+.filter-checkbox input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    height: 18px;
+    width: 18px;
+    border: 2px solid #ddd;
+    border-radius: 3px;
+    background-color: white;
+    transition: all 0.2s ease;
+}
+
+.filter-checkbox:hover input ~ .checkmark {
+    border-color: #1b4d3e;
+}
+
+.filter-checkbox input:checked ~ .checkmark {
+    background-color: #1b4d3e;
+    border-color: #1b4d3e;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.filter-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.filter-checkbox .checkmark:after {
+    left: 5px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.filter-label {
+    transition: color 0.2s ease;
+}
+
+.filter-checkbox:hover .filter-label {
+    color: #333;
+}
+
+/* Bouton Voir plus */
+.voir-plus-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px 0;
+    background: none;
+    border: none;
+    color: #1b4d3e;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: color 0.2s ease;
+}
+
+.voir-plus-btn:hover {
+    color: #143729;
+}
+
+.arrow-down {
+    font-size: 10px;
+    transition: transform 0.3s ease;
+}
+
+.voir-plus-btn:hover .arrow-down {
+    transform: translateY(2px);
+}
+
+/* Ajuster la grille de produits pour coexister avec la sidebar */
+.products-grid {
+    flex: 1;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .filters-sidebar {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .filters-sidebar {
+        padding: 15px;
+    }
+    
+    .filters-title {
+        font-size: 18px;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}

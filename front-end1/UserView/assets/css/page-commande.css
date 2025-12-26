@@ -1,0 +1,171 @@
+main {
+  display: flex;
+  justify-content: space-between;
+  padding: 30px 100px;
+  background-color: #fff;
+  gap: 50px;
+}
+
+/* Section principale gauche */
+main section:first-of-type {
+  flex: 2;
+}
+
+/* Zone latérale (résumé commande) */
+aside {
+  flex: 1;
+  border-left: 1px solid #ddd;
+  padding-left: 30px;
+}
+
+/* -------------------------------
+   TITRES
+--------------------------------*/
+h2 {
+  margin: 20px 0 10px;
+  font-size: 1.2em;
+  color: #333;
+}
+
+h3 {
+  margin: 10px 0;
+  font-size: 1em;
+}
+
+/* -------------------------------
+   FORMULAIRES ET CHAMPS
+--------------------------------*/
+form {
+  margin-bottom: 20px;
+}
+
+label,
+small {
+  display: block;
+  margin: 5px 0;
+  font-size: 0.9em;
+  color: #555;
+}
+
+input,
+select,
+button {
+  padding: 10px;
+  margin: 5px 10px 15px 0px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+input#longInput {
+  width: 100%;
+}
+
+input#moyenInput {
+  width: 49.7%;
+  margin: 5px 0 15px;
+}
+
+input#mimoyenInput {
+  width: 80%;
+}
+
+input#milongInput {
+  width: 100%;
+}
+
+input:focus {
+  border-color: #2d7d46;
+  outline: none;
+}
+
+.souligne {
+  text-decoration: underline;
+  float: right;
+}
+
+.credit-card {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 50px;
+}
+
+/* Boutons de paiement express */
+main section:first-of-type div button {
+  margin-right: 20px;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.logoc {
+  width: 60px;
+  height: 50px;
+  margin-right: 20px;
+  border-radius: 10px;
+}
+
+.p {
+  margin: 5px 0 10px;
+  text-align: center;
+}
+
+/* -------------------------------
+   PRODUIT DANS LE PANIER
+--------------------------------*/
+aside .product-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+aside img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  margin-right: 10px;
+  border-radius: 5px;
+}
+
+/* Récapitulatif de commande */
+aside div p,
+aside div h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0;
+}
+
+/* -------------------------------
+   BOUTON PRINCIPAL
+--------------------------------*/
+button[type="submit"] {
+  background-color: #2d7d46;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 15px;
+  cursor: pointer;
+  width: 100%;
+}
+
+button[type="submit"]:hover {
+  background-color: #256b3b;
+}
+
+/* Style pour indiquer que le logo de paiement express est sélectionné */
+.payment-buttons .logo {
+  cursor: pointer;
+  border: 3px solid transparent;
+  border-radius: 5px;
+  transition: border-color 0.2s ease;
+  /* Ajoutez une petite marge si nécessaire pour éviter que la bordure ne colle */
+  margin-right: 10px;
+}
+
+.payment-buttons .logo.selected {
+  /* Style de sélection */
+  border-color: #008000; /* Bordure verte */
+  box-shadow: 0 0 5px rgba(0, 128, 0, 0.5);
+}

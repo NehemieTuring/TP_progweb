@@ -1,0 +1,3353 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Delivery API - API de Gestion des Livraisons",
+        "description": "API REST pour la gestion des livreurs, livraisons, commandes et preuves de livraison. Cette API permet de gérer le processus complet de livraison avec géolocalisation et preuves de livraison (photos, signatures, QR codes).",
+        "contact": {
+            "name": "Support Technique",
+            "email": "contact@delivery-api.com"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000/api",
+            "description": "Serveur de développement local"
+        },
+        {
+            "url": "https://api.delivery-api.com/api",
+            "description": "Serveur de production"
+        }
+    ],
+    "paths": {
+        "/assignation/commande/{commandeId}/livreur/{livreurId}": {
+            "post": {
+                "tags": [
+                    "Assignation"
+                ],
+                "summary": "Assigner un livreur à une commande",
+                "description": "Assigne un livreur spécifique à une commande et crée automatiquement une livraison si nécessaire",
+                "operationId": "assignerLivreurCommande",
+                "parameters": [
+                    {
+                        "name": "commandeId",
+                        "in": "path",
+                        "description": "ID de la commande",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "livreurId",
+                        "in": "path",
+                        "description": "ID du livreur",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "adresse_livraison": {
+                                        "type": "string",
+                                        "example": "456 Avenue des Champs"
+                                    },
+                                    "adresse_collecte": {
+                                        "type": "string",
+                                        "example": "123 Rue du Commerce"
+                                    },
+                                    "latitude_livraison": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 48.8584
+                                    },
+                                    "longitude_livraison": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 2.2945
+                                    },
+                                    "date_livraison_prevue": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    },
+                                    "instructions": {
+                                        "type": "string",
+                                        "example": "Appeler avant la livraison"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Livreur assigné avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Livreur assigné à la commande avec succès"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "commande": {
+                                                    "$ref": "#/components/schemas/Commande"
+                                                },
+                                                "livraison": {
+                                                    "$ref": "#/components/schemas/Livraison"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Commande ou livreur non trouvé"
+                    },
+                    "400": {
+                        "description": "Erreur d'assignation (livreur non disponible, etc.)"
+                    }
+                }
+            }
+        },
+        "/assignation/commande/{commandeId}/livreur": {
+            "delete": {
+                "tags": [
+                    "Assignation"
+                ],
+                "summary": "Désassigner le livreur d'une commande",
+                "description": "Retire l'assignation du livreur d'une commande",
+                "operationId": "desassignerLivreur",
+                "parameters": [
+                    {
+                        "name": "commandeId",
+                        "in": "path",
+                        "description": "ID de la commande",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Livreur désassigné avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Livreur désassigné de la commande"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Commande non trouvée"
+                    },
+                    "400": {
+                        "description": "Aucun livreur n'est assigné à cette commande"
+                    }
+                }
+            }
+        },
+        "/assignation/livreurs-disponibles": {
+            "get": {
+                "tags": [
+                    "Assignation"
+                ],
+                "summary": "Liste des livreurs disponibles pour assignation",
+                "description": "Récupère la liste des livreurs disponibles pouvant être assignés à une commande",
+                "operationId": "getLivreursDisponiblesPourAssignation",
+                "parameters": [
+                    {
+                        "name": "latitude",
+                        "in": "query",
+                        "description": "Latitude du point de collecte pour tri par proximité",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "format": "float"
+                        }
+                    },
+                    {
+                        "name": "longitude",
+                        "in": "query",
+                        "description": "Longitude du point de collecte pour tri par proximité",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "format": "float"
+                        }
+                    },
+                    {
+                        "name": "vehicule_type",
+                        "in": "query",
+                        "description": "Filtrer par type de véhicule",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "velo",
+                                "moto",
+                                "voiture",
+                                "camionnette"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des livreurs disponibles",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Livreur"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/assignation/auto": {
+            "post": {
+                "tags": [
+                    "Assignation"
+                ],
+                "summary": "Assignation automatique",
+                "description": "Assigne automatiquement le meilleur livreur disponible à une commande basé sur la proximité",
+                "operationId": "assignationAuto",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "commande_id"
+                                ],
+                                "properties": {
+                                    "commande_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "latitude_collecte": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 48.8566
+                                    },
+                                    "longitude_collecte": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 2.3522
+                                    },
+                                    "adresse_livraison": {
+                                        "type": "string",
+                                        "example": "456 Avenue des Champs"
+                                    },
+                                    "vehicule_type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "velo",
+                                            "moto",
+                                            "voiture",
+                                            "camionnette"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Livreur assigné automatiquement",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "commande": {
+                                                    "$ref": "#/components/schemas/Commande"
+                                                },
+                                                "livreur": {
+                                                    "$ref": "#/components/schemas/Livreur"
+                                                },
+                                                "livraison": {
+                                                    "$ref": "#/components/schemas/Livraison"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Commande non trouvée ou aucun livreur disponible"
+                    }
+                }
+            }
+        },
+        "/assignation/commandes-non-assignees": {
+            "get": {
+                "tags": [
+                    "Assignation"
+                ],
+                "summary": "Commandes non assignées",
+                "description": "Liste toutes les commandes qui n'ont pas encore de livreur assigné",
+                "operationId": "getCommandesNonAssignees",
+                "responses": {
+                    "200": {
+                        "description": "Liste des commandes non assignées",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Commande"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/commandes": {
+            "get": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Liste toutes les commandes",
+                "description": "Récupère la liste de toutes les commandes avec pagination",
+                "operationId": "getCommandes",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Numéro de page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "Nombre d'éléments par page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 15
+                        }
+                    },
+                    {
+                        "name": "statut",
+                        "in": "query",
+                        "description": "Filtrer par statut",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "nouvelle",
+                                "confirmee",
+                                "en_preparation",
+                                "prete",
+                                "en_livraison",
+                                "livree",
+                                "annulee"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des commandes récupérée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "integer"
+                                                },
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/Commande"
+                                                    }
+                                                },
+                                                "total": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Créer une nouvelle commande",
+                "description": "Crée une nouvelle commande dans le système",
+                "operationId": "createCommande",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "client_nom",
+                                    "client_telephone"
+                                ],
+                                "properties": {
+                                    "client_nom": {
+                                        "type": "string",
+                                        "example": "Martin Pierre"
+                                    },
+                                    "client_telephone": {
+                                        "type": "string",
+                                        "example": "+33698765432"
+                                    },
+                                    "client_email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "pierre.martin@email.com"
+                                    },
+                                    "montant_total": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 89.99
+                                    },
+                                    "notes": {
+                                        "type": "string",
+                                        "example": "Livrer avant 18h"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Commande créée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Commande créée avec succès"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Commande"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            }
+        },
+        "/commandes/{id}": {
+            "get": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Afficher une commande",
+                "description": "Récupère les détails d'une commande spécifique",
+                "operationId": "getCommande",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la commande",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Commande trouvée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Commande"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Commande non trouvée"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Mettre à jour une commande",
+                "description": "Met à jour les informations d'une commande existante",
+                "operationId": "updateCommande",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la commande",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "client_nom": {
+                                        "type": "string"
+                                    },
+                                    "client_telephone": {
+                                        "type": "string"
+                                    },
+                                    "client_email": {
+                                        "type": "string",
+                                        "format": "email"
+                                    },
+                                    "montant_total": {
+                                        "type": "number",
+                                        "format": "float"
+                                    },
+                                    "statut": {
+                                        "type": "string",
+                                        "enum": [
+                                            "nouvelle",
+                                            "confirmee",
+                                            "en_preparation",
+                                            "prete",
+                                            "en_livraison",
+                                            "livree",
+                                            "annulee"
+                                        ]
+                                    },
+                                    "notes": {
+                                        "type": "string"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Commande mise à jour avec succès"
+                    },
+                    "404": {
+                        "description": "Commande non trouvée"
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Supprimer une commande",
+                "description": "Supprime une commande (soft delete)",
+                "operationId": "deleteCommande",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la commande",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Commande supprimée avec succès"
+                    },
+                    "404": {
+                        "description": "Commande non trouvée"
+                    }
+                }
+            }
+        },
+        "/commandes/{id}/statut": {
+            "patch": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Changer le statut d'une commande",
+                "description": "Met à jour uniquement le statut d'une commande",
+                "operationId": "updateCommandeStatut",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la commande",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "statut"
+                                ],
+                                "properties": {
+                                    "statut": {
+                                        "type": "string",
+                                        "enum": [
+                                            "nouvelle",
+                                            "confirmee",
+                                            "en_preparation",
+                                            "prete",
+                                            "en_livraison",
+                                            "livree",
+                                            "annulee"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Statut mis à jour avec succès"
+                    },
+                    "404": {
+                        "description": "Commande non trouvée"
+                    }
+                }
+            }
+        },
+        "/commandes/numero/{numero}": {
+            "get": {
+                "tags": [
+                    "Commandes"
+                ],
+                "summary": "Rechercher par numéro de commande",
+                "description": "Trouve une commande par son numéro unique",
+                "operationId": "getCommandeByNumero",
+                "parameters": [
+                    {
+                        "name": "numero",
+                        "in": "path",
+                        "description": "Numéro de commande",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Commande trouvée"
+                    },
+                    "404": {
+                        "description": "Commande non trouvée"
+                    }
+                }
+            }
+        },
+        "/delivery-proof/photo": {
+            "post": {
+                "tags": [
+                    "Preuve de Livraison"
+                ],
+                "summary": "Upload photo de livraison",
+                "description": "Upload une photo comme preuve de livraison",
+                "operationId": "uploadPhotoProof",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "livraison_id",
+                                    "photo"
+                                ],
+                                "properties": {
+                                    "livraison_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "photo": {
+                                        "description": "Photo de preuve (jpg, png, max 5MB)",
+                                        "type": "string",
+                                        "format": "binary"
+                                    },
+                                    "latitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 48.8566
+                                    },
+                                    "longitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 2.3522
+                                    },
+                                    "commentaire": {
+                                        "type": "string",
+                                        "example": "Colis remis au gardien"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Photo uploadée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Photo de preuve uploadée avec succès"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/DeliveryProof"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livraison non trouvée"
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            }
+        },
+        "/delivery-proof/signature": {
+            "post": {
+                "tags": [
+                    "Preuve de Livraison"
+                ],
+                "summary": "Enregistrer signature de livraison",
+                "description": "Enregistre une signature électronique comme preuve de livraison",
+                "operationId": "saveSignatureProof",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "livraison_id",
+                                    "signature_data"
+                                ],
+                                "properties": {
+                                    "livraison_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "signature_data": {
+                                        "description": "Signature en base64 (data:image/png;base64,...)",
+                                        "type": "string",
+                                        "example": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+                                    },
+                                    "latitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 48.8566
+                                    },
+                                    "longitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 2.3522
+                                    },
+                                    "nom_signataire": {
+                                        "type": "string",
+                                        "example": "Martin Pierre"
+                                    },
+                                    "commentaire": {
+                                        "type": "string",
+                                        "example": "Signature du client"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Signature enregistrée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Signature enregistrée avec succès"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/DeliveryProof"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livraison non trouvée"
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            }
+        },
+        "/delivery-proof/qr-scan": {
+            "post": {
+                "tags": [
+                    "Preuve de Livraison"
+                ],
+                "summary": "Valider livraison par scan QR",
+                "description": "Valide une livraison en scannant le QR code de la commande",
+                "operationId": "validateQRProof",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "livraison_id",
+                                    "qr_code_data"
+                                ],
+                                "properties": {
+                                    "livraison_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "qr_code_data": {
+                                        "description": "Données scannées du QR code",
+                                        "type": "string",
+                                        "example": "CMD-2024-001234"
+                                    },
+                                    "latitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 48.8566
+                                    },
+                                    "longitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 2.3522
+                                    },
+                                    "commentaire": {
+                                        "type": "string",
+                                        "example": "QR code scanné avec succès"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "QR code validé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "QR code validé avec succès"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/DeliveryProof"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "QR code invalide ou ne correspond pas à la commande"
+                    },
+                    "404": {
+                        "description": "Livraison non trouvée"
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            }
+        },
+        "/delivery-proof/livraison/{id}": {
+            "get": {
+                "tags": [
+                    "Preuve de Livraison"
+                ],
+                "summary": "Obtenir les preuves d'une livraison",
+                "description": "Récupère toutes les preuves de livraison associées à une livraison",
+                "operationId": "getProofsByLivraison",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la livraison",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Preuves de livraison récupérées",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/DeliveryProof"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livraison non trouvée"
+                    }
+                }
+            }
+        },
+        "/delivery-proof/{id}": {
+            "delete": {
+                "tags": [
+                    "Preuve de Livraison"
+                ],
+                "summary": "Supprimer une preuve de livraison",
+                "description": "Supprime une preuve de livraison spécifique",
+                "operationId": "deleteDeliveryProof",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la preuve",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Preuve supprimée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Preuve de livraison supprimée"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Preuve non trouvée"
+                    }
+                }
+            }
+        },
+        "/delivery-proof/livraison/{id}/complete": {
+            "post": {
+                "tags": [
+                    "Preuve de Livraison"
+                ],
+                "summary": "Marquer livraison comme complétée avec preuves",
+                "description": "Marque une livraison comme complétée et vérifie qu'elle a les preuves requises",
+                "operationId": "completeLivraisonWithProof",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la livraison",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "require_photo": {
+                                        "type": "boolean",
+                                        "default": false
+                                    },
+                                    "require_signature": {
+                                        "type": "boolean",
+                                        "default": false
+                                    },
+                                    "require_qr": {
+                                        "type": "boolean",
+                                        "default": false
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Livraison marquée comme complétée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Livraison"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Preuves requises manquantes"
+                    },
+                    "404": {
+                        "description": "Livraison non trouvée"
+                    }
+                }
+            }
+        },
+        "/delivery-proof/generate-qr/{commandeId}": {
+            "post": {
+                "tags": [
+                    "Preuve de Livraison"
+                ],
+                "summary": "Générer QR code pour une commande",
+                "description": "Génère un QR code unique pour une commande",
+                "operationId": "generateQRCode",
+                "parameters": [
+                    {
+                        "name": "commandeId",
+                        "in": "path",
+                        "description": "ID de la commande",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "QR code généré avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "qr_code_url": {
+                                                    "type": "string",
+                                                    "example": "/storage/qrcodes/CMD-2024-001234.png"
+                                                },
+                                                "qr_code_data": {
+                                                    "type": "string",
+                                                    "example": "CMD-2024-001234"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Commande non trouvée"
+                    }
+                }
+            }
+        },
+        "/geolocation/livreur/{id}/position": {
+            "get": {
+                "tags": [
+                    "Géolocalisation"
+                ],
+                "summary": "Obtenir la position du livreur",
+                "description": "Récupère les coordonnées GPS actuelles du livreur",
+                "operationId": "getLivreurPosition",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID du livreur",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Position du livreur",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "livreur_id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "nom_complet": {
+                                                    "type": "string",
+                                                    "example": "Jean Dupont"
+                                                },
+                                                "latitude": {
+                                                    "type": "number",
+                                                    "format": "float",
+                                                    "example": 48.8566
+                                                },
+                                                "longitude": {
+                                                    "type": "number",
+                                                    "format": "float",
+                                                    "example": 2.3522
+                                                },
+                                                "en_service": {
+                                                    "type": "boolean",
+                                                    "example": true
+                                                },
+                                                "updated_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livreur non trouvé"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Géolocalisation"
+                ],
+                "summary": "Mettre à jour la position du livreur",
+                "description": "Met à jour les coordonnées GPS du livreur",
+                "operationId": "updateLivreurPosition",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID du livreur",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "latitude",
+                                    "longitude"
+                                ],
+                                "properties": {
+                                    "latitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 48.8566
+                                    },
+                                    "longitude": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 2.3522
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Position mise à jour avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Position mise à jour avec succès"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Livreur"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livreur non trouvé"
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            }
+        },
+        "/geolocation/livreurs/actifs": {
+            "get": {
+                "tags": [
+                    "Géolocalisation"
+                ],
+                "summary": "Positions de tous les livreurs actifs",
+                "description": "Récupère les positions GPS de tous les livreurs actuellement en service",
+                "operationId": "getAllActiveLivreursPositions",
+                "responses": {
+                    "200": {
+                        "description": "Positions des livreurs actifs",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "livreur_id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "nom_complet": {
+                                                        "type": "string"
+                                                    },
+                                                    "latitude": {
+                                                        "type": "number",
+                                                        "format": "float"
+                                                    },
+                                                    "longitude": {
+                                                        "type": "number",
+                                                        "format": "float"
+                                                    },
+                                                    "vehicule_type": {
+                                                        "type": "string"
+                                                    },
+                                                    "livraison_en_cours": {
+                                                        "type": "object",
+                                                        "nullable": true
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/geolocation/livraison/{id}/tracking": {
+            "get": {
+                "tags": [
+                    "Géolocalisation"
+                ],
+                "summary": "Suivi d'une livraison",
+                "description": "Récupère les informations de suivi d'une livraison incluant la position du livreur",
+                "operationId": "trackLivraison",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la livraison",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Informations de suivi",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "livraison": {
+                                                    "$ref": "#/components/schemas/Livraison"
+                                                },
+                                                "livreur_position": {
+                                                    "properties": {
+                                                        "latitude": {
+                                                            "type": "number",
+                                                            "format": "float"
+                                                        },
+                                                        "longitude": {
+                                                            "type": "number",
+                                                            "format": "float"
+                                                        },
+                                                        "nom_complet": {
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "type": "object",
+                                                    "nullable": true
+                                                },
+                                                "destination": {
+                                                    "properties": {
+                                                        "adresse": {
+                                                            "type": "string"
+                                                        },
+                                                        "latitude": {
+                                                            "type": "number",
+                                                            "format": "float"
+                                                        },
+                                                        "longitude": {
+                                                            "type": "number",
+                                                            "format": "float"
+                                                        }
+                                                    },
+                                                    "type": "object"
+                                                },
+                                                "distance_restante_km": {
+                                                    "type": "number",
+                                                    "format": "float",
+                                                    "nullable": true
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livraison non trouvée"
+                    }
+                }
+            }
+        },
+        "/geolocation/livreurs/proximite": {
+            "get": {
+                "tags": [
+                    "Géolocalisation"
+                ],
+                "summary": "Livreurs à proximité",
+                "description": "Trouve les livreurs à proximité d'un point géographique donné",
+                "operationId": "getLivreursProximite",
+                "parameters": [
+                    {
+                        "name": "latitude",
+                        "in": "query",
+                        "description": "Latitude du point de référence",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "format": "float"
+                        }
+                    },
+                    {
+                        "name": "longitude",
+                        "in": "query",
+                        "description": "Longitude du point de référence",
+                        "required": true,
+                        "schema": {
+                            "type": "number",
+                            "format": "float"
+                        }
+                    },
+                    {
+                        "name": "rayon_km",
+                        "in": "query",
+                        "description": "Rayon de recherche en kilomètres",
+                        "required": false,
+                        "schema": {
+                            "type": "number",
+                            "format": "float",
+                            "default": 5
+                        }
+                    },
+                    {
+                        "name": "disponible_seulement",
+                        "in": "query",
+                        "description": "Filtrer uniquement les livreurs disponibles",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean",
+                            "default": true
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Livreurs à proximité",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "properties": {
+                                                    "livreur": {
+                                                        "$ref": "#/components/schemas/Livreur"
+                                                    },
+                                                    "distance_km": {
+                                                        "type": "number",
+                                                        "format": "float"
+                                                    }
+                                                },
+                                                "type": "object"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            }
+        },
+        "/geolocation/batch-update": {
+            "post": {
+                "tags": [
+                    "Géolocalisation"
+                ],
+                "summary": "Mise à jour groupée des positions",
+                "description": "Met à jour les positions de plusieurs livreurs en une seule requête",
+                "operationId": "batchUpdatePositions",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "positions"
+                                ],
+                                "properties": {
+                                    "positions": {
+                                        "type": "array",
+                                        "items": {
+                                            "required": [
+                                                "livreur_id",
+                                                "latitude",
+                                                "longitude"
+                                            ],
+                                            "properties": {
+                                                "livreur_id": {
+                                                    "type": "integer",
+                                                    "example": 1
+                                                },
+                                                "latitude": {
+                                                    "type": "number",
+                                                    "format": "float",
+                                                    "example": 48.8566
+                                                },
+                                                "longitude": {
+                                                    "type": "number",
+                                                    "format": "float",
+                                                    "example": 2.3522
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Positions mises à jour",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "updated": {
+                                                    "type": "integer",
+                                                    "example": 5
+                                                },
+                                                "failed": {
+                                                    "type": "integer",
+                                                    "example": 0
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/livraisons": {
+            "get": {
+                "tags": [
+                    "Livraisons"
+                ],
+                "summary": "Liste toutes les livraisons",
+                "description": "Récupère la liste de toutes les livraisons avec pagination et filtres",
+                "operationId": "getLivraisons",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Numéro de page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "Nombre d'éléments par page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 15
+                        }
+                    },
+                    {
+                        "name": "statut",
+                        "in": "query",
+                        "description": "Filtrer par statut",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "en_attente",
+                                "assignee",
+                                "en_cours_collecte",
+                                "collectee",
+                                "en_cours_livraison",
+                                "livree",
+                                "echec",
+                                "annulee"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "livreur_id",
+                        "in": "query",
+                        "description": "Filtrer par livreur",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "date_debut",
+                        "in": "query",
+                        "description": "Date de début (format: Y-m-d)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    },
+                    {
+                        "name": "date_fin",
+                        "in": "query",
+                        "description": "Date de fin (format: Y-m-d)",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des livraisons récupérée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Liste des livraisons récupérée"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "integer"
+                                                },
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/Livraison"
+                                                    }
+                                                },
+                                                "total": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Livraisons"
+                ],
+                "summary": "Créer une nouvelle livraison",
+                "description": "Crée une nouvelle livraison dans le système",
+                "operationId": "createLivraison",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "commande_id",
+                                    "adresse_livraison"
+                                ],
+                                "properties": {
+                                    "commande_id": {
+                                        "type": "integer",
+                                        "example": 1
+                                    },
+                                    "livreur_id": {
+                                        "type": "integer",
+                                        "example": 1,
+                                        "nullable": true
+                                    },
+                                    "adresse_livraison": {
+                                        "type": "string",
+                                        "example": "456 Avenue des Champs"
+                                    },
+                                    "adresse_collecte": {
+                                        "type": "string",
+                                        "example": "123 Rue du Commerce"
+                                    },
+                                    "latitude_livraison": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 48.8584
+                                    },
+                                    "longitude_livraison": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 2.2945
+                                    },
+                                    "latitude_collecte": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 48.8566
+                                    },
+                                    "longitude_collecte": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 2.3522
+                                    },
+                                    "date_collecte_prevue": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    },
+                                    "date_livraison_prevue": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    },
+                                    "instructions": {
+                                        "type": "string",
+                                        "example": "Appeler avant la livraison"
+                                    },
+                                    "cout_livraison": {
+                                        "type": "number",
+                                        "format": "float",
+                                        "example": 15.5
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Livraison créée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Livraison créée avec succès"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Livraison"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            }
+        },
+        "/livraisons/{id}": {
+            "get": {
+                "tags": [
+                    "Livraisons"
+                ],
+                "summary": "Afficher une livraison",
+                "description": "Récupère les détails d'une livraison spécifique",
+                "operationId": "getLivraison",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la livraison",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Livraison trouvée",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Livraison trouvée"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Livraison"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livraison non trouvée"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Livraisons"
+                ],
+                "summary": "Mettre à jour une livraison",
+                "description": "Met à jour les informations d'une livraison existante",
+                "operationId": "updateLivraison",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la livraison",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "livreur_id": {
+                                        "type": "integer",
+                                        "nullable": true
+                                    },
+                                    "adresse_livraison": {
+                                        "type": "string"
+                                    },
+                                    "adresse_collecte": {
+                                        "type": "string"
+                                    },
+                                    "latitude_livraison": {
+                                        "type": "number",
+                                        "format": "float"
+                                    },
+                                    "longitude_livraison": {
+                                        "type": "number",
+                                        "format": "float"
+                                    },
+                                    "statut": {
+                                        "type": "string",
+                                        "enum": [
+                                            "en_attente",
+                                            "assignee",
+                                            "en_cours_collecte",
+                                            "collectee",
+                                            "en_cours_livraison",
+                                            "livree",
+                                            "echec",
+                                            "annulee"
+                                        ]
+                                    },
+                                    "date_collecte_prevue": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    },
+                                    "date_livraison_prevue": {
+                                        "type": "string",
+                                        "format": "date-time"
+                                    },
+                                    "instructions": {
+                                        "type": "string"
+                                    },
+                                    "note_livreur": {
+                                        "type": "string"
+                                    },
+                                    "cout_livraison": {
+                                        "type": "number",
+                                        "format": "float"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Livraison mise à jour avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Livraison mise à jour avec succès"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Livraison"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livraison non trouvée"
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Livraisons"
+                ],
+                "summary": "Supprimer une livraison",
+                "description": "Supprime une livraison (soft delete)",
+                "operationId": "deleteLivraison",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la livraison",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Livraison supprimée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Livraison supprimée avec succès"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livraison non trouvée"
+                    }
+                }
+            }
+        },
+        "/livraisons/{id}/statut": {
+            "patch": {
+                "tags": [
+                    "Livraisons"
+                ],
+                "summary": "Changer le statut d'une livraison",
+                "description": "Met à jour uniquement le statut d'une livraison",
+                "operationId": "updateLivraisonStatut",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID de la livraison",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "statut"
+                                ],
+                                "properties": {
+                                    "statut": {
+                                        "type": "string",
+                                        "enum": [
+                                            "en_attente",
+                                            "assignee",
+                                            "en_cours_collecte",
+                                            "collectee",
+                                            "en_cours_livraison",
+                                            "livree",
+                                            "echec",
+                                            "annulee"
+                                        ]
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Statut mis à jour avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Statut mis à jour avec succès"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Livraison"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livraison non trouvée"
+                    }
+                }
+            }
+        },
+        "/livraisons/livreur/{livreurId}": {
+            "get": {
+                "tags": [
+                    "Livraisons"
+                ],
+                "summary": "Livraisons d'un livreur",
+                "description": "Récupère toutes les livraisons assignées à un livreur",
+                "operationId": "getLivraisonsParLivreur",
+                "parameters": [
+                    {
+                        "name": "livreurId",
+                        "in": "path",
+                        "description": "ID du livreur",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "statut",
+                        "in": "query",
+                        "description": "Filtrer par statut",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des livraisons du livreur",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Livraison"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/livraisons/en-cours": {
+            "get": {
+                "tags": [
+                    "Livraisons"
+                ],
+                "summary": "Livraisons en cours",
+                "description": "Récupère toutes les livraisons actuellement en cours",
+                "operationId": "getLivraisonsEnCours",
+                "responses": {
+                    "200": {
+                        "description": "Liste des livraisons en cours",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Livraison"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/livreurs/login": {
+            "post": {
+                "tags": [
+                    "Livreurs"
+                ],
+                "summary": "Connexion d'un livreur",
+                "description": "Authentifie un livreur avec son email et mot de passe",
+                "operationId": "livreurLogin",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "email",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "jean.mbarga@delivery.cm"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password",
+                                        "example": "password123"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Connexion réussie",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Connexion réussie"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "livreur": {
+                                                    "$ref": "#/components/schemas/Livreur"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Identifiants incorrects",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Email ou mot de passe incorrect"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            }
+        },
+        "/livreurs": {
+            "get": {
+                "tags": [
+                    "Livreurs"
+                ],
+                "summary": "Liste tous les livreurs",
+                "description": "Récupère la liste de tous les livreurs avec pagination",
+                "operationId": "getLivreurs",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Numéro de page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "description": "Nombre d'éléments par page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 15
+                        }
+                    },
+                    {
+                        "name": "disponible",
+                        "in": "query",
+                        "description": "Filtrer par disponibilité",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "en_service",
+                        "in": "query",
+                        "description": "Filtrer par statut en service",
+                        "required": false,
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "vehicule_type",
+                        "in": "query",
+                        "description": "Filtrer par type de véhicule",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "velo",
+                                "moto",
+                                "voiture",
+                                "camionnette"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des livreurs récupérée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Liste des livreurs récupérée"
+                                        },
+                                        "data": {
+                                            "properties": {
+                                                "current_page": {
+                                                    "type": "integer"
+                                                },
+                                                "data": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "$ref": "#/components/schemas/Livreur"
+                                                    }
+                                                },
+                                                "total": {
+                                                    "type": "integer"
+                                                }
+                                            },
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Livreurs"
+                ],
+                "summary": "Créer un nouveau livreur",
+                "description": "Crée un nouveau livreur dans le système",
+                "operationId": "createLivreur",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nom",
+                                    "prenom",
+                                    "telephone",
+                                    "email"
+                                ],
+                                "properties": {
+                                    "nom": {
+                                        "type": "string",
+                                        "example": "Dupont"
+                                    },
+                                    "prenom": {
+                                        "type": "string",
+                                        "example": "Jean"
+                                    },
+                                    "telephone": {
+                                        "type": "string",
+                                        "example": "+33612345678"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "jean.dupont@email.com"
+                                    },
+                                    "adresse": {
+                                        "type": "string",
+                                        "example": "123 Rue de Paris"
+                                    },
+                                    "vehicule_type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "velo",
+                                            "moto",
+                                            "voiture",
+                                            "camionnette"
+                                        ],
+                                        "example": "moto"
+                                    },
+                                    "vehicule_immatriculation": {
+                                        "type": "string",
+                                        "example": "AB-123-CD"
+                                    },
+                                    "disponible": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Livreur créé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Livreur créé avec succès"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Livreur"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Erreur de validation",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Erreur de validation"
+                                        },
+                                        "errors": {
+                                            "type": "object"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/livreurs/{id}": {
+            "get": {
+                "tags": [
+                    "Livreurs"
+                ],
+                "summary": "Afficher un livreur",
+                "description": "Récupère les détails d'un livreur spécifique",
+                "operationId": "getLivreur",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID du livreur",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Livreur trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Livreur trouvé"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Livreur"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livreur non trouvé",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": false
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Livreur non trouvé"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Livreurs"
+                ],
+                "summary": "Mettre à jour un livreur",
+                "description": "Met à jour les informations d'un livreur existant",
+                "operationId": "updateLivreur",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID du livreur",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "nom": {
+                                        "type": "string",
+                                        "example": "Dupont"
+                                    },
+                                    "prenom": {
+                                        "type": "string",
+                                        "example": "Jean"
+                                    },
+                                    "telephone": {
+                                        "type": "string",
+                                        "example": "+33612345678"
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "example": "jean.dupont@email.com"
+                                    },
+                                    "adresse": {
+                                        "type": "string",
+                                        "example": "123 Rue de Paris"
+                                    },
+                                    "vehicule_type": {
+                                        "type": "string",
+                                        "enum": [
+                                            "velo",
+                                            "moto",
+                                            "voiture",
+                                            "camionnette"
+                                        ]
+                                    },
+                                    "vehicule_immatriculation": {
+                                        "type": "string",
+                                        "example": "AB-123-CD"
+                                    },
+                                    "disponible": {
+                                        "type": "boolean",
+                                        "example": true
+                                    },
+                                    "en_service": {
+                                        "type": "boolean",
+                                        "example": false
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Livreur mis à jour avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Livreur mis à jour avec succès"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Livreur"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livreur non trouvé"
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Livreurs"
+                ],
+                "summary": "Supprimer un livreur",
+                "description": "Supprime un livreur (soft delete)",
+                "operationId": "deleteLivreur",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID du livreur",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Livreur supprimé avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Livreur supprimé avec succès"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livreur non trouvé"
+                    }
+                }
+            }
+        },
+        "/livreurs/{id}/photo": {
+            "post": {
+                "tags": [
+                    "Livreurs"
+                ],
+                "summary": "Uploader la photo du livreur",
+                "description": "Upload une photo de profil pour le livreur",
+                "operationId": "uploadLivreurPhoto",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID du livreur",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "properties": {
+                                    "photo": {
+                                        "description": "Photo du livreur (jpg, png, max 2MB)",
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Photo uploadée avec succès",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Photo uploadée avec succès"
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Livreur"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Livreur non trouvé"
+                    },
+                    "422": {
+                        "description": "Erreur de validation"
+                    }
+                }
+            }
+        },
+        "/livreurs/disponibles": {
+            "get": {
+                "tags": [
+                    "Livreurs"
+                ],
+                "summary": "Liste des livreurs disponibles",
+                "description": "Récupère la liste des livreurs disponibles et en service",
+                "operationId": "getLivreursDisponibles",
+                "responses": {
+                    "200": {
+                        "description": "Liste des livreurs disponibles",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "success": {
+                                            "type": "boolean",
+                                            "example": true
+                                        },
+                                        "message": {
+                                            "type": "string"
+                                        },
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/Livreur"
+                                            }
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Commande": {
+                "title": "Commande",
+                "description": "Modèle de commande",
+                "required": [
+                    "numero_commande",
+                    "client_nom",
+                    "client_telephone"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "numero_commande": {
+                        "type": "string",
+                        "example": "CMD-2024-001234"
+                    },
+                    "client_nom": {
+                        "type": "string",
+                        "example": "Martin Pierre"
+                    },
+                    "client_telephone": {
+                        "type": "string",
+                        "example": "+33698765432"
+                    },
+                    "client_email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "pierre.martin@email.com",
+                        "nullable": true
+                    },
+                    "livreur_id": {
+                        "type": "integer",
+                        "example": 1,
+                        "nullable": true
+                    },
+                    "montant_total": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 89.99
+                    },
+                    "statut": {
+                        "type": "string",
+                        "enum": [
+                            "nouvelle",
+                            "confirmee",
+                            "en_preparation",
+                            "prete",
+                            "en_livraison",
+                            "livree",
+                            "annulee"
+                        ],
+                        "example": "nouvelle"
+                    },
+                    "qr_code": {
+                        "type": "string",
+                        "example": "/storage/qrcodes/CMD-2024-001234.png",
+                        "nullable": true
+                    },
+                    "notes": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "DeliveryProof": {
+                "title": "DeliveryProof",
+                "description": "Preuve de livraison",
+                "required": [
+                    "livraison_id",
+                    "type"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "livraison_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "photo",
+                            "signature",
+                            "qr_scan"
+                        ],
+                        "example": "photo"
+                    },
+                    "fichier_path": {
+                        "type": "string",
+                        "example": "/storage/proofs/photo_123.jpg",
+                        "nullable": true
+                    },
+                    "signature_data": {
+                        "description": "Base64 encoded signature image",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "qr_code_data": {
+                        "type": "string",
+                        "example": "CMD-2024-001234",
+                        "nullable": true
+                    },
+                    "latitude": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 48.8566,
+                        "nullable": true
+                    },
+                    "longitude": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 2.3522,
+                        "nullable": true
+                    },
+                    "commentaire": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "Livraison": {
+                "title": "Livraison",
+                "description": "Modèle de livraison",
+                "required": [
+                    "commande_id",
+                    "adresse_livraison"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "commande_id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "livreur_id": {
+                        "type": "integer",
+                        "example": 1,
+                        "nullable": true
+                    },
+                    "adresse_livraison": {
+                        "type": "string",
+                        "example": "456 Avenue des Champs"
+                    },
+                    "adresse_collecte": {
+                        "type": "string",
+                        "example": "123 Rue du Commerce",
+                        "nullable": true
+                    },
+                    "latitude_livraison": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 48.8584
+                    },
+                    "longitude_livraison": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 2.2945
+                    },
+                    "latitude_collecte": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 48.8566,
+                        "nullable": true
+                    },
+                    "longitude_collecte": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 2.3522,
+                        "nullable": true
+                    },
+                    "statut": {
+                        "type": "string",
+                        "enum": [
+                            "en_attente",
+                            "assignee",
+                            "en_cours_collecte",
+                            "collectee",
+                            "en_cours_livraison",
+                            "livree",
+                            "echec",
+                            "annulee"
+                        ],
+                        "example": "en_attente"
+                    },
+                    "date_collecte_prevue": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "date_livraison_prevue": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "date_collecte_effective": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "date_livraison_effective": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "instructions": {
+                        "type": "string",
+                        "example": "Appeler avant la livraison",
+                        "nullable": true
+                    },
+                    "note_livreur": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "distance_km": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 5.2,
+                        "nullable": true
+                    },
+                    "cout_livraison": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 15.5
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            },
+            "Livreur": {
+                "title": "Livreur",
+                "description": "Modèle de livreur",
+                "required": [
+                    "nom",
+                    "prenom",
+                    "telephone",
+                    "email"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "nom": {
+                        "type": "string",
+                        "example": "Dupont"
+                    },
+                    "prenom": {
+                        "type": "string",
+                        "example": "Jean"
+                    },
+                    "telephone": {
+                        "type": "string",
+                        "example": "+33612345678"
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "example": "jean.dupont@email.com"
+                    },
+                    "adresse": {
+                        "type": "string",
+                        "example": "123 Rue de Paris"
+                    },
+                    "photo": {
+                        "type": "string",
+                        "example": "/storage/livreurs/photo.jpg",
+                        "nullable": true
+                    },
+                    "vehicule_type": {
+                        "type": "string",
+                        "enum": [
+                            "velo",
+                            "moto",
+                            "voiture",
+                            "camionnette"
+                        ],
+                        "example": "moto"
+                    },
+                    "vehicule_immatriculation": {
+                        "type": "string",
+                        "example": "AB-123-CD",
+                        "nullable": true
+                    },
+                    "latitude": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 48.8566,
+                        "nullable": true
+                    },
+                    "longitude": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 2.3522,
+                        "nullable": true
+                    },
+                    "disponible": {
+                        "type": "boolean",
+                        "example": true
+                    },
+                    "en_service": {
+                        "type": "boolean",
+                        "example": false
+                    },
+                    "note_moyenne": {
+                        "type": "number",
+                        "format": "float",
+                        "example": 4.5
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Livreurs",
+            "description": "Gestion des livreurs (CRUD complet)"
+        },
+        {
+            "name": "Livraisons",
+            "description": "Gestion des livraisons (CRUD complet)"
+        },
+        {
+            "name": "Commandes",
+            "description": "Gestion des commandes"
+        },
+        {
+            "name": "Assignation",
+            "description": "Assignation des livreurs aux commandes"
+        },
+        {
+            "name": "Géolocalisation",
+            "description": "API de géolocalisation des livreurs"
+        },
+        {
+            "name": "Preuve de Livraison",
+            "description": "Upload d'images, signatures et scan QR"
+        }
+    ],
+    "security": [
+        {
+            "bearerAuth": []
+        }
+    ]
+}

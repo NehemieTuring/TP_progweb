@@ -1,0 +1,164 @@
+/*VARIABLES INTERNES AU HEADER*/
+:root {
+  --primary-green: #007a33;
+  --dark-green: #004d26;
+  --text-color: #333333;
+  --light-text: #ffffff;
+  --font-family: "Poppins", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+header {
+  position: sticky;
+  z-index: 30;
+  margin-bottom: 90px;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--text-color);
+  background: #fff;
+}
+
+.top-bar {
+  background: var(--primary-green);
+  color: var(--light-text);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  font-size: 0.9rem;
+  z-index: 1000;
+  padding: 0 5%;
+}
+
+.top-bar p {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+}
+
+.top-bar .langue {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.top-bar .langue i {
+  font-size: 14px;
+}
+
+.top-bar .langue select {
+  background: transparent;
+  border: none;
+  color: var(--light-text);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.top-bar .langue select option {
+  color: #000;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  height: 80px;
+  padding: 0 5%;
+
+  position: fixed;
+  top: 40px;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--primary-green);
+}
+
+.nav-menu {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--primary-green);
+}
+
+.actions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 1.2rem;
+  color: var(--text-color);
+}
+
+.actions i:hover {
+  color: var(--primary-green);
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+main {
+  flex: 1;
+  padding-top: 120px;
+}
+
+@media (max-width: 768px) {
+  .burger {
+    display: block;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    gap: 10px;
+    background: #fff;
+    position: absolute;
+    top: 120px;
+    left: 0;
+    width: 100%;
+    padding: 10px 0;
+    border-top: 1px solid #ccc;
+    display: none;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+}

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - JERMA SHOPPING</title>
+    <link rel="stylesheet" href="./assets/css/header.css">
+    <link rel="stylesheet" href="./assets/css/footer.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .auth-container {
+            max-width: 450px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 16px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6b7280;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+        }
+
+        .auth-tab.active {
+            color: #2ECC71;
+            border-bottom: 3px solid #2ECC71;
+        }
+
+        .auth-form {
+            padding: 30px;
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2ECC71;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #2ECC71, #27AE60);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            background: #FEE2E2;
+            color: #DC2626;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .success-message {
+            background: #D1FAE5;
+            color: #065F46;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .form-footer a {
+            color: #2ECC71;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Header simple */
+        .simple-header {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .simple-header .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .simple-header .logo a {
+            text-decoration: none;
+            color: inherit;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="simple-header">
+        <div class="logo"><a href="./index.html">JERMA SHOPPING</a></div>
+    </header>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Connexion</button>
+                <button class="auth-tab" data-tab="register">Inscription</button>
+            </div>
+
+            <!-- Formulaire de connexion -->
+            <form id="loginForm" class="auth-form active">
+                <div class="error-message" id="loginError"></div>
+
+                <div class="form-group">
+                    <label for="loginEmail">Adresse email</label>
+                    <input type="email" id="loginEmail" placeholder="exemple@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Mot de passe</label>
+                    <input type="password" id="loginPassword" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span class="btn-text">Se connecter</span>
+                </button>
+
+                <div class="form-footer">
+                    <a href="#">Mot de passe oublié ?</a>
+                </div>
+            </form>
+
+            <!-- Formulaire d'inscription -->
+            <form id="registerForm" class="auth-form">
+                <div class="error-message" id="registerError"></div>
+                <div class="success-message" id="registerSuccess"></div>
+
+                <div class="form-group">
+                    <label for="registerNom">Nom</label>
+                    <input type="text" id="registerNom" placeholder="Votre nom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPrenom">Prénom</label>
+                    <input type="text" id="registerPrenom" placeholder="Votre prénom" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerEmail">Adresse email</label>
+                    <input type="email" id="registerEmail" placeholder="exemple@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPhone">Téléphone</label>
+                    <input type="tel" id="registerPhone" placeholder="+237 6XX XXX XXX">
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPassword">Mot de passe</label>
+                    <input type="password" id="registerPassword" placeholder="Minimum 6 caractères" required>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <span class="btn-text">Créer mon compte</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="./assets/js/api.js"></script>
+    <script>
+        // Gestion des onglets
+        document.querySelectorAll('.auth-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab === 'login' ? 'loginForm' : 'registerForm').classList.add('active');
+            });
+        });
+
+        // Connexion
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-submit');
+            const errorDiv = document.getElementById('loginError');
+
+            btn.disabled = true;
+            btn.querySelector('.btn-text').textContent = 'Connexion...';
+            errorDiv.style.display = 'none';
+
+            try {
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+
+                const response = await API.login(email, password);
+
+                if (response.success) {
+                    window.location.href = './dashboad_user.html';
+                } else {
+                    throw new Error(response.message || 'Identifiants incorrects');
+                }
+            } catch (error) {
+                errorDiv.textContent = error.message;
+                errorDiv.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.querySelector('.btn-text').textContent = 'Se connecter';
+            }
+        });
+
+        // Inscription
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-submit');
+            const errorDiv = document.getElementById('registerError');
+            const successDiv = document.getElementById('registerSuccess');
+
+            btn.disabled = true;
+            btn.querySelector('.btn-text').textContent = 'Inscription...';
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+
+            try {
+                const userData = {
+                    nom: document.getElementById('registerNom').value,
+                    prenom: document.getElementById('registerPrenom').value,
+                    email: document.getElementById('registerEmail').value,
+                    telephone: document.getElementById('registerPhone').value,
+                    password: document.getElementById('registerPassword').value,
+                };
+
+                const response = await API.register(userData);
+
+                if (response.success) {
+                    successDiv.textContent = 'Compte créé ! Vous pouvez maintenant vous connecter.';
+                    successDiv.style.display = 'block';
+                    e.target.reset();
+
+                    // Basculer vers l'onglet connexion après 2s
+                    setTimeout(() => {
+                        document.querySelector('[data-tab="login"]').click();
+                    }, 2000);
+                } else {
+                    throw new Error(response.message || 'Erreur lors de l\'inscription');
+                }
+            } catch (error) {
+                errorDiv.textContent = error.message;
+                errorDiv.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.querySelector('.btn-text').textContent = 'Créer mon compte';
+            }
+        });
+
+        // Si déjà connecté, rediriger
+        if (API.isLoggedIn()) {
+            window.location.href = './dashboad_user.html';
+        }
+    </script>
+</body>
+
+</html>

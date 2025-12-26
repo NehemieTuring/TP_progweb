@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./assets/css/header.css" />
+    <link rel="stylesheet" href="./assets/css/faq.css" />
+    <link rel="stylesheet" href="./assets/css/footer.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <header>
+      <div class="top-bar">
+        <p>Livraison Gratuite à partir de 50 000 CFA</p>
+
+        <div class="langue">
+          <i class="fa-solid fa-globe"></i>
+          <select id="lang-switch">
+            <option value="fr" selected>Français</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="main-header container">
+        <a href="./index.html"><div class="logo">JERMA SHOPPING</div></a>
+
+        <nav class="nav-menu">
+          <a href="./men_page.html">HOMMES</a>
+          <a href="./women_page.html">FEMMES</a>
+          <a href="./enfant.html">ENFANTS</a>
+          <a href="./solde.html">SOLDES</a>
+        </nav>
+
+        <div class="actions">
+          <a href="./recherche.html"
+            ><i class="fa-solid fa-magnifying-glass"></i
+          ></a>
+          <a href="./panier.html"><i class="fa-solid fa-cart-shopping"></i></a>
+          <a href="./connexion.html"><i class="fa-regular fa-user"></i></a>
+        </div>
+
+        <button class="burger"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </header>
+    <div class="container-all">
+      <div id="faq-content" class="tab-content">
+        <div class="content-card">
+          <h2 class="page-title">Questions Fréquentes</h2>
+          <p class="page-subtitle">
+            Trouvez rapidement les réponses à vos questions
+          </p>
+
+          <div class="faq-category">
+            <h3 class="category-title">Commandes & Livraison</h3>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq1" />
+              <label for="faq1" class="faq-question">
+                Comment puis-je suivre ma commande ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Dès l'expédition de votre commande, vous recevrez un email
+                  contenant un numéro de suivi. Vous pouvez également consulter
+                  l'état de votre commande dans votre espace client dans la
+                  section "Mes commandes".
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq2" />
+              <label for="faq2" class="faq-question">
+                Quels sont les délais de livraison ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Les délais de livraison varient selon votre localisation. En
+                  France métropolitaine, comptez 3 à 5 jours ouvrés. Pour
+                  l'international, les délais peuvent aller de 5 à 10 jours
+                  ouvrés. La livraison express est disponible sous 24-48h.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq3" />
+              <label for="faq3" class="faq-question">
+                Quels sont les frais de livraison ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  La livraison standard est gratuite pour toute commande
+                  supérieure à 50€. En dessous de ce montant, les frais de
+                  livraison sont de 4,90€. La livraison express coûte 9,90€ quel
+                  que soit le montant de la commande.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-category">
+            <h3 class="category-title">Retours & Remboursements</h3>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq4" />
+              <label for="faq4" class="faq-question">
+                Quelle est votre politique de retour ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Vous disposez de 30 jours à compter de la réception de votre
+                  commande pour nous retourner un article. Les produits doivent
+                  être dans leur état d'origine, non portés et avec leurs
+                  étiquettes. Les frais de retour sont gratuits en France
+                  métropolitaine.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq5" />
+              <label for="faq5" class="faq-question">
+                Comment faire un retour ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Connectez-vous à votre compte, allez dans "Mes commandes" et
+                  cliquez sur "Retourner un article". Imprimez l'étiquette de
+                  retour fournie et déposez votre colis dans un point relais.
+                  Vous serez remboursé sous 5 à 7 jours après réception du
+                  retour.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq6" />
+              <label for="faq6" class="faq-question">
+                Puis-je échanger un article ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Oui, vous pouvez échanger un article contre une autre taille
+                  ou couleur. Pour cela, effectuez d'abord un retour de
+                  l'article initial, puis passez une nouvelle commande pour
+                  l'article souhaité. Vous serez remboursé dès réception du
+                  retour.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-category">
+            <h3 class="category-title">Paiement & Sécurité</h3>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq7" />
+              <label for="faq7" class="faq-question">
+                Quels moyens de paiement acceptez-vous ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Nous acceptons les cartes bancaires (Visa, Mastercard,
+                  American Express), PayPal, Apple Pay, Google Pay et le
+                  paiement en 3 ou 4 fois sans frais via notre partenaire. Tous
+                  les paiements sont sécurisés par cryptage SSL.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq8" />
+              <label for="faq8" class="faq-question">
+                Mes informations de paiement sont-elles sécurisées ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Absolument. Nous utilisons un système de paiement sécurisé
+                  conforme aux normes PCI-DSS. Vos données bancaires sont
+                  cryptées et ne sont jamais stockées sur nos serveurs. Nous
+                  travaillons uniquement avec des prestataires de paiement
+                  certifiés.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq9" />
+              <label for="faq9" class="faq-question">
+                Puis-je modifier ma commande après validation ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Une fois la commande validée, il n'est malheureusement pas
+                  possible de la modifier. Si votre commande n'a pas encore été
+                  expédiée, vous pouvez l'annuler depuis votre espace client et
+                  en passer une nouvelle. Contactez-nous rapidement si
+                  nécessaire.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-category">
+            <h3 class="category-title">Produits & Compte</h3>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq10" />
+              <label for="faq10" class="faq-question">
+                Comment choisir ma taille ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Chaque fiche produit comporte un guide des tailles détaillé.
+                  Vous y trouverez des mesures précises et des conseils pour
+                  choisir la taille qui vous convient le mieux. En cas de doute,
+                  n'hésitez pas à nous contacter ou à commander deux tailles et
+                  retourner celle qui ne convient pas.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq11" />
+              <label for="faq11" class="faq-question">
+                Comment créer un compte client ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Cliquez sur "Mon compte" en haut de la page, puis sur "Créer
+                  un compte". Remplissez le formulaire avec vos informations.
+                  Vous pourrez ainsi suivre vos commandes, gérer vos adresses et
+                  bénéficier d'offres exclusives. La création de compte est
+                  gratuite et optionnelle.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <input type="checkbox" id="faq12" />
+              <label for="faq12" class="faq-question">
+                Proposez-vous des codes promo ?
+                <svg
+                  class="faq-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="2"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </label>
+              <div class="faq-answer">
+                <div class="faq-answer-content">
+                  Oui ! Inscrivez-vous à notre newsletter pour recevoir en
+                  exclusivité nos codes promo et être informé de nos ventes
+                  privées. Nous proposons régulièrement des offres spéciales
+                  pour nos clients fidèles. Suivez-nous également sur les
+                  réseaux sociaux pour ne rien manquer.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h3>SERVICE</h3>
+            <ul>
+              <li><a href="./faq.html">Questions fréquentes</a></li>
+              <li><a href="./about.html">About</a></li>
+              <li><a href="./cgv.html">Condition Generale de Vente</a></li>
+              <li><a href="./contact.html">Contact</a></li>
+            </ul>
+
+            <b><h3>NOUS ENVOYONS AVEC</h3></b>
+            <img
+              class="img"
+              src="https://i.pinimg.com/736x/0c/a0/86/0ca086b10bbbb64516a3af8f70a51946.jpg"
+              alt=""
+            />
+          </div>
+
+          <div class="footer-col">
+            <h3>CONTACT</h3>
+            <p>
+              <b>Soutien et conseils au :<br /></b>
+              <a href="tel:+237678850780">+237 678 850 780</a>
+            </p>
+
+            <p>
+              <b>Ou écrivez-nous à :<br /></b>
+              <a href="mailto:peguy.pangui@jerma.cm">peguy.pangui@jerma.cm</a>
+            </p>
+
+            <p><b>MODE DE PAIEMENT</b></p>
+            <div class="paiement">
+              <i class="fa-brands fa-cc-paypal"></i>
+              <i class="fa-brands fa-cc-visa"></i>
+              <i class="fa-brands fa-cc-mastercard"></i>
+              <img src="assets/images/logoMomo.png" class="payment-icon" />
+              <img src="assets/images/logoOM.png" class="payment-icon" />
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h3>SUIVEZ-NOUS</h3>
+            <div class="social">
+              <a href="#" aria-label="Facebook"
+                ><i class="fa-brands fa-facebook"></i
+              ></a>
+              <a href="#" aria-label="Instagram"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+            </div>
+
+            <div class="avis">
+              <h3><p>AVIS BOUTIQUE</p></h3>
+              <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <span>5/5</span>
+              </div>
+            </div>
+
+            <h3><strong>JERMA SHOPPING INTERNATIONAL</strong></h3>
+            <div class="flags">
+              <img
+                src="https://flagcdn.com/cm.svg"
+                alt="Cameroun"
+                class="flag"
+              />
+              <img src="https://flagcdn.com/fr.svg" alt="France" class="flag" />
+              <img
+                src="https://flagcdn.com/us.svg"
+                alt="États-Unis"
+                class="flag"
+              />
+              <img src="https://flagcdn.com/cn.svg" alt="Chine" class="flag" />
+              <img src="https://flagcdn.com/jp.svg" alt="Japon" class="flag" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

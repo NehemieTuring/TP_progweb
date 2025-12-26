@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JERMA SHOPPING - Accueil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: 700;
+            color: #2ECC71;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            color: #94A3B8;
+            font-size: 18px;
+            margin-bottom: 50px;
+        }
+
+        .cards {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            width: 300px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(46, 204, 113, 0.2);
+            border-color: #2ECC71;
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2ECC71, #27AE60);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+        }
+
+        .card h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #94A3B8;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .admin-card .card-icon {
+            background: linear-gradient(135deg, #3B82F6, #2563EB);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="logo">JERMA SHOPPING</h1>
+        <p class="subtitle">Bienvenue sur notre plateforme e-commerce</p>
+
+        <div class="cards">
+            <a href="./UserView/index.html" class="card">
+                <div class="card-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <h2>Boutique</h2>
+                <p>Découvrez notre collection exclusive de vêtements pour hommes, femmes et enfants.</p>
+            </a>
+
+            <a href="./AdminView/dashboard_admin.php" class="card admin-card">
+                <div class="card-icon">
+                    <i class="fas fa-cog"></i>
+                </div>
+                <h2>Administration</h2>
+                <p>Accédez au tableau de bord pour gérer les produits, commandes et clients.</p>
+            </a>
+        </div>
+    </div>
+</body>
+
+</html>

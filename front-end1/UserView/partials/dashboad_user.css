@@ -1,0 +1,291 @@
+/* --- Styles globaux --- */
+body {
+  background-color: #f8f8f8;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* --- Boutons catégories --- */
+.rectangl {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.rounded-btn {
+  padding: 10px 20px;
+  background: #AFAEAE;
+  color: #fff;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.rounded-btn:hover {
+  background-color: #7c7c7c;
+}
+
+/* --- Structure principale --- */
+.dashboard {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  width: 260px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  font-size: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar h3, .sidebar h4 {
+  margin: 8px 0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar h3:hover, .sidebar h4:hover {
+  color: #007BFF;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background-color: red;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 5px;
+}
+
+/* --- Contenu principal --- */
+.content {
+  flex: 1;
+  min-width: 600px;
+}
+
+/* --- Carte utilisateur --- */
+.user-card {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 15px 25px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin-bottom: 15px;
+}
+
+.photo-profil {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #AFAEAE;
+  margin-right: 20px;
+}
+
+.infos .label {
+  font-weight: 600;
+  font-size: 16px;
+  color: #555;
+}
+
+.infos .value {
+  font-size: 20px;
+  font-weight: bold;
+  color: #222;
+}
+
+/* --- Statistiques --- */
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 180px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.card .label {
+  font-size: 16px;
+  color: #555;
+}
+
+.card .value {
+  font-size: 26px;
+  font-weight: bold;
+  color: #000;
+}
+
+/* --- Menu du bas (mobile) --- */
+.menu-bottom {
+  display: none;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  padding: 10px;
+  justify-content: space-around;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+}
+
+/* .menu-bottom h4 {
+  margin-top: 200px;
+  font-size: 14px;
+  color: #555;
+} */
+.amenu {
+  background-color: #19d668;
+  height: 30px;
+
+}
+
+.menu{
+  display: flex;
+  justify-content: space-between;
+  margin-left:60px ;
+  margin-right: 60px;
+ 
+}
+.button-menu{
+  background-color: #19d668;
+  border-color: #30c956;
+  align-items: center;
+  margin-top: 4px;
+  border-radius: 5px;
+}
+.contenu_commande{
+margin-top: 5px;
+padding-top: 5px;
+  background-color: #b8f1bd;
+  border-radius: 3px;
+  height: auto;
+ 
+}
+.element_contenu_commande{
+  margin: 10px 10px 10px 10px;
+}
+.element_contenu_commande .livree{
+  background-color:rgb(27, 219, 43);
+  border-radius: 15px;
+ padding: 6px 6px 6px 6px ;
+  margin-left: 83%;
+ 
+} 
+.element_contenu_commande button{
+  background-color: #469ef0;
+  border-radius: 15px;
+ padding: 5px 5px 5px 5px ;
+  margin-left: 87%;
+  
+}
+.contenu_info_personnelles{
+  margin-top: 5px;
+  padding-top:10px;
+  padding: 10px;
+    background-color: #b8f1bd;
+    border-radius: 3px;
+    height: auto;
+  }
+
+  .element_contenu_amenu{
+    margin: 10px 10px 10px 10px;
+  }
+.contenu_info_personnelles .a{
+  font-size: 28px;
+  font-family: 'Courier New', Courier, monospace;
+}
+.contenu_info_personnelles .b{
+  font-size: 20px;
+  font-family: 'Courier New', Courier, monospace;
+}
+.contenu_info_personnelles .c{
+  font-size: 20px;
+  font-family: 'Courier New', Courier, monospace;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+.contenu_info_personnelles .email{
+  font-size: 20px;
+  font-family: 'Courier New', Courier, monospace;
+ 
+  margin-bottom: 15px;
+}
+.contenu_info_personnelles .telephone{
+  font-size: 20px;
+  font-family: 'Courier New', Courier, monospace;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+.contenu_info_personnelles .telephonenum{
+  font-size: 20px;
+  font-family: 'Courier New', Courier, monospace;
+ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+ 
+.contenu_info_personnelles .adresse_livraison{
+  font-size: 20px;
+  font-family: 'Courier New', Courier, monospace;
+ font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  margin-bottom: 15px;
+  margin-top: 15px;
+}
+ 
+  .contenu_info_personnelles button{
+    background-color: #66ff00;
+    border-radius: 15px;
+   padding: 5px 5px 5px 5px ;
+    margin-left: 78%;
+    
+  }
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .dashboard {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sidebar {
+    width: 90%;
+  }
+
+  .content {
+    width: 90%;
+    min-width: auto;
+  }
+
+  .stats {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  .menu-bottom {
+    display: flex;
+  }
+}

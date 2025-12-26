@@ -1,0 +1,138 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+.container-all {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.content-card {
+  border-radius: 8px;
+  padding: 40px;
+}
+
+.page-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #2d5f3f;
+  margin-bottom: 10px;
+}
+
+.page-subtitle {
+  color: #666;
+  margin-bottom: 40px;
+  font-size: 16px;
+}
+
+/* FAQ Styles */
+.faq-item {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.faq-item input[type="checkbox"] {
+  display: none;
+}
+
+.faq-question {
+  padding: 20px 25px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  font-size: 16px;
+  color: #333;
+  background: white;
+  transition: all 0.3s;
+}
+
+.faq-question:hover {
+  background: #f9f9f9;
+  color: #2d5f3f;
+}
+
+.faq-arrow {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s;
+  stroke: #666;
+}
+
+.faq-item input[type="checkbox"]:checked + .faq-question {
+  background: #f0f7f4;
+  color: #2d5f3f;
+}
+
+.faq-item input[type="checkbox"]:checked + .faq-question .faq-arrow {
+  transform: rotate(180deg);
+  stroke: #2d5f3f;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: #fafafa;
+}
+
+.faq-item input[type="checkbox"]:checked ~ .faq-answer {
+  max-height: 500px;
+}
+
+.faq-answer-content {
+  padding: 20px 25px;
+  color: #666;
+  line-height: 1.8;
+}
+
+.faq-category {
+  margin-bottom: 40px;
+}
+
+.category-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2d5f3f;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+@media (max-width: 768px) {
+  .tabs {
+    flex-direction: column;
+  }
+
+  .tab-label {
+    text-align: center;
+  }
+
+  .content-card {
+    padding: 25px 20px;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .schedule-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
